@@ -1,4 +1,4 @@
-# Security headers for every page (read by Cloudflare Pages and Netlify).
+# Security headers for every page (read by Cloudflare Workers static assets).
 # The policy only allows files from this site, plus the YouTube player after a visitor presses play.
 /*
   Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
@@ -10,3 +10,7 @@
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# The test and pull request preview addresses on workers.dev must not show up in search results.
+https://:version.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex

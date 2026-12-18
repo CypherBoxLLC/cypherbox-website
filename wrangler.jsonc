@@ -1,0 +1,23 @@
+// Cloudflare Workers settings for cypherbox.io.
+//
+// The site is static: Cloudflare runs `npm run build`, then `npx wrangler deploy`
+// uploads dist/ and serves it as static assets, with public/_headers (security
+// headers) and public/_redirects (old WordPress addresses) applied. There is no
+// Worker script, so nothing runs on Cloudflare per request.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "cypherbox-website",
+  "compatibility_date": "2026-12-18",
+  "assets": {
+    "directory": "./dist",
+    // dist/404.html, with a 404 status, for any address that does not exist.
+    "not_found_handling": "404-page",
+    // /page and /page/index.html both redirect to /page/, the address Astro builds.
+    "html_handling": "auto-trailing-slash"
+  },
+  // The test address on workers.dev, and one preview address per pull request.
+  // public/_headers tells search engines not to list either.
+  "workers_dev": true,
+  "preview_urls": true,
+  "send_metrics": false
+}
