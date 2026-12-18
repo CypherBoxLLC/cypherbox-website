@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { ui, formatDate, type Lang } from '../i18n';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+  /** The language of the page showing the card (the post may be in another language). */
+  lang: Lang;
+}
+const { post, lang } = Astro.props;
+const t = ui[lang];
+const postLang = post.id.split('/')[0] as Lang;
+const slug = post.id.split('/')[1];
+const href = postLang === 'ar' ? `/ar/${slug}/` : `/${slug}/`;
+---
+<article class="post-card" lang={postLang} dir={ui[postLang].dir}>
+  <a href={href} class="post-card-link">
+    {
+      post.data.cover && (
+        <Image
+          src={post.data.cover}
+          alt=""
+          widths={[400, 800]}
+          sizes="(max-width: 700px) 100vw, 380px"
+          class="post-card-image"
+          loading="lazy"
+        />
+      )
+    }
+    <div class="post-card-body">
+      <span class={`kind kind-${post.data.kind}`}>
+        {ui[postLang].kinds[post.data.kind]}
+        {post.data.draft && <> · {t.draft}</>}
+      </span>
+      <h3>{post.data.title}</h3>
+      <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, postLang)}</time>
+    </div>
+  </a>
+</article>

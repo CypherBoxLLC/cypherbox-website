@@ -1,0 +1,33 @@
+---
+// A YouTube video that loads nothing from YouTube until the visitor presses play.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  thumbnail: ImageMetadata;
+  playLabel: string;
+}
+const { id, title, thumbnail, playLabel } = Astro.props;
+---
+<div class="video" data-youtube={id} data-title={title}>
+  <button type="button" class="video-button" aria-label={`${playLabel}: ${title}`}>
+    <Image src={thumbnail} alt="" widths={[640, 1280]} sizes="(max-width: 900px) 100vw, 860px" loading="lazy" />
+    <span class="video-play"><Icon name="play" size={30} /></span>
+  </button>
+</div>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('.video[data-youtube]')) {
+    box.querySelector('button')?.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.src = `https://www.youtube-nocookie.com/embed/${box.dataset.youtube}?autoplay=1&rel=0`;
+      frame.title = box.dataset.title ?? 'Video';
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      box.replaceChildren(frame);
+    });
+  }
+</script>

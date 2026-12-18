@@ -1,0 +1,16 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const page = (await getEntry('pages', 'en/tospp'))!;
+const { Content } = await render(page);
+---
+<Base lang="en" title={`${page.data.title} | Cypher Box`} description={page.data.description}>
+  <article class="section page-top">
+    <div class="container narrow prose">
+      <h1>{page.data.title}</h1>
+      {page.data.updated && <p class="muted">Last updated: {page.data.updated}</p>}
+      <Content />
+    </div>
+  </article>
+</Base>

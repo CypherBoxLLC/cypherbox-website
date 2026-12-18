@@ -1,0 +1,65 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PostCard from './PostCard.astro';
+import Icon from './Icon.astro';
+import { ui, formatDate, type Lang } from '../i18n';
+import { getPosts, postSlug } from '../lib/posts';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+const { post } = Astro.props;
+const lang = post.id.split('/')[0] as Lang;
+const t = ui[lang];
+const { Content } = await render(post);
+const og = post.data.cover ? await getImage({ src: post.data.cover, width: 1200, format: 'jpg' }) : undefined;
+const more = (await getPosts(lang)).filter((p) => p.id !== post.id).slice(0, 3);
+const { date, updated } = post.data;
+---
+<Base
+  lang={lang}
+  title={`${post.data.title} | Cypher Box`}
+  description={post.data.description}
+  image={og?.src}
+  type="article"
+  publishedTime={date}
+  noindex={post.data.draft}
+>
+  <article class="post">
+    <header class="container narrow post-head">
+      <a class="link-back" href="/articles/"><Icon name="arrow" size={16} class="flip-ltr" /> {t.backToArticles}</a>
+      <span class={`kind kind-${post.data.kind}`}>
+        {t.kinds[post.data.kind]}{post.data.draft && <> · {t.draft}</>}
+      </span>
+      <h1>{post.data.title}</h1>
+      <p class="muted">
+        <time datetime={date.toISOString()}>{formatDate(date, lang)}</time>
+        {updated && <> · {t.updated} <time datetime={updated.toISOString()}>{formatDate(updated, lang)}</time></>}
+      </p>
+    </header>
+    {
+      post.data.cover && (
+        <div class="container post-cover">
+          <Image src={post.data.cover} alt={post.data.coverAlt ?? ''} widths={[800, 1600]} sizes="(max-width: 1000px) 100vw, 960px" loading="eager" />
+        </div>
+      )
+    }
+    <div class="container narrow prose post-body">
+      <Content />
+    </div>
+  </article>
+  {
+    more.length > 0 && (
+      <section class="section">
+        <div class="container">
+          <h2 class="h3">{t.moreArticles}</h2>
+          <div class="post-grid">
+            {more.map((p) => <PostCard post={p} lang={lang} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+</Base>

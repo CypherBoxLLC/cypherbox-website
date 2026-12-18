@@ -1,0 +1,12 @@
+# Old WordPress addresses that moved. Format: old-path new-path status
+/offline-seed-signer-guide/  /offline-seed-signing-guide/  301
+/offline-seed-signer-guide   /offline-seed-signing-guide/  301
+/feed/                       /rss.xml                      301
+/feed                        /rss.xml                      301
+/category/uncategorized/     /articles/                    301
+/category/*                  /articles/                    301
+/tag/*                       /articles/                    301
+/author/*                    /articles/                    301
+/cypher-box-near-zero-fee-lightning-payments/  /  301
+/wp-admin/*                  /                             301
+/wp-login.php                /                             301

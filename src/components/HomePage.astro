@@ -1,0 +1,150 @@
+---
+// The Home page, shared by / (English) and /ar/ (Arabic). The words come from src/data/home.ts.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import StoreButtons from './StoreButtons.astro';
+import VaultCards from './VaultCards.astro';
+import PostCard from './PostCard.astro';
+import FaqList from './FaqList.astro';
+import VideoEmbed from './VideoEmbed.astro';
+import Icon from './Icon.astro';
+import { home } from '../data/home';
+import { SITE } from '../data/site';
+import { ui, localePath, type Lang } from '../i18n';
+import { getPosts } from '../lib/posts';
+import appInHand from '../assets/home/app-in-hand.png';
+import tutorialThumb from '../assets/home/tutorial-thumb.jpg';
+import signingCover from '../content/posts/en/offline-seed-signing-guide/images/seed-signing-cover.png';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = home[lang];
+const t = ui[lang];
+const other: Lang = lang === 'en' ? 'ar' : 'en';
+// Arabic readers see Arabic posts first, then English ones until more are translated.
+const latest = [...(await getPosts(lang)), ...(lang === 'ar' ? await getPosts('en') : [])].slice(0, 3);
+---
+<Base lang={lang} title={c.title} description={c.description} altHref={localePath(other, '/')}>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">{c.hero.eyebrow}</p>
+        <h1>{c.hero.title}</h1>
+        <p class="lead">{c.hero.lead}</p>
+        <div id="download">
+          <StoreButtons lang={lang} />
+        </div>
+        <p class="muted small">{c.hero.note}</p>
+      </div>
+      <div class="hero-visual">
+        <Image
+          src={appInHand}
+          alt={c.hero.imageAlt}
+          widths={[420, 829]}
+          sizes="(max-width: 900px) 80vw, 460px"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="vaults">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">{c.vaults.eyebrow}</p>
+        <h2>{c.vaults.title}</h2>
+        <p class="lead">{c.vaults.lead}</p>
+      </div>
+      <VaultCards vaults={c.vaults} />
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="container">
+      <h2 class="h3 center">{c.features.title}</h2>
+      <ul class="feature-grid">
+        {
+          c.features.items.map((f) => (
+            <li>
+              <Icon name={f.icon} size={26} class="feature-icon" />
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="seed-signing">
+    <div class="container split">
+      <a class="split-visual" href="/offline-seed-signing-guide/">
+        <Image src={signingCover} alt={c.signing.imageAlt} widths={[600, 1200]} sizes="(max-width: 900px) 100vw, 560px" loading="lazy" />
+      </a>
+      <div class="split-text">
+        <p class="eyebrow eyebrow-cold">{c.signing.eyebrow}</p>
+        <h2>{c.signing.title}</h2>
+        <p>{c.signing.text}</p>
+        <ul class="checks">
+          {c.signing.bullets.map((b) => <li><Icon name="check" size={20} /><span>{b}</span></li>)}
+        </ul>
+        <a class="btn btn-primary" href="/offline-seed-signing-guide/">
+          {c.signing.cta} <Icon name="arrow" size={18} class="flip-rtl" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="container narrow center">
+      <h2>{c.video.title}</h2>
+      <p class="lead">{c.video.text}</p>
+      <VideoEmbed id={SITE.tutorialVideoId} title="Introduction to Cypher Box" thumbnail={tutorialThumb} playLabel={c.video.play} />
+      <p class="muted small">{c.video.privacy}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head row">
+        <div>
+          <h2>{c.articles.title}</h2>
+          {c.articles.note && <p class="muted">{c.articles.note}</p>}
+        </div>
+        <a class="link-arrow" href="/articles/">{t.allArticles} <Icon name="arrow" size={18} class="flip-rtl" /></a>
+      </div>
+      <div class="post-grid">
+        {latest.map((post) => <PostCard post={post} lang={lang} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container narrow">
+      <div class="section-head">
+        <h2>{c.faq.title}</h2>
+        <p class="lead">{c.faq.lead}</p>
+      </div>
+      <FaqList lang={lang} />
+    </div>
+  </section>
+
+  <section class="section section-last">
+    <div class="container narrow center">
+      <p class="warning-line">
+        <Icon name="warning" size={22} />
+        <span><strong>{c.community.warning}</strong> {c.community.warningNote}</span>
+      </p>
+      <h2>{c.community.title}</h2>
+      <p class="lead">{c.community.text}</p>
+      <div class="button-row">
+        <a class="btn btn-primary" href={SITE.telegram} rel="noopener">Telegram</a>
+        <a class="btn btn-ghost" href={SITE.x} rel="noopener">X</a>
+        <a class="btn btn-ghost" href={SITE.github} rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+</Base>

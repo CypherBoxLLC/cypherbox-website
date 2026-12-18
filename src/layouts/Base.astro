@@ -1,0 +1,69 @@
+---
+// Every page uses this layout: head tags, header, footer, fonts.
+import '@fontsource/lato/400.css';
+import '@fontsource/lato/700.css';
+import '@fontsource/archivo/500.css';
+import '@fontsource/archivo/700.css';
+import '@fontsource/tajawal/400.css';
+import '@fontsource/tajawal/500.css';
+import '@fontsource/tajawal/700.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { ui, type Lang } from '../i18n';
+import { SITE } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** The same page in the other language, if there is one. */
+  altHref?: string;
+  /** A picture for link previews (already resized), as an absolute or site path. */
+  image?: string;
+  type?: 'website' | 'article';
+  publishedTime?: Date;
+  noindex?: boolean;
+}
+const { lang, title, description, altHref, image, type = 'website', publishedTime, noindex } = Astro.props;
+const t = ui[lang];
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const imageUrl = image ? new URL(image, SITE.url).href : undefined;
+const other: Lang = lang === 'en' ? 'ar' : 'en';
+---
+<!doctype html>
+<html lang={lang} dir={t.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {altHref && <link rel="alternate" hreflang={lang} href={canonical} />}
+    {altHref && <link rel="alternate" hreflang={other} href={new URL(altHref, SITE.url).href} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Cypher Box" href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:site_name" content="Cypher Box" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'ar' ? 'ar_AR' : 'en_US'} />
+    {imageUrl && <meta property="og:image" content={imageUrl} />}
+    {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+    <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:site" content="@Cypher_Box" />
+  </head>
+  <body class={`lang-${lang}`}>
+    <Header lang={lang} altHref={altHref} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

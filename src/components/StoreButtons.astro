@@ -1,0 +1,29 @@
+---
+import { SITE } from '../data/site';
+import { ui, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  github?: boolean;
+}
+const { lang, github = true } = Astro.props;
+const t = ui[lang];
+---
+<div class="store-buttons">
+  <a class="store-btn" href={SITE.appStore} rel="noopener">
+    <small>{t.appStoreSmall}</small>
+    <span dir="ltr">App Store</span>
+  </a>
+  <a class="store-btn" href={SITE.googlePlay} rel="noopener">
+    <small>{t.googlePlaySmall}</small>
+    <span dir="ltr">Google Play</span>
+  </a>
+  {
+    github && (
+      <a class="store-btn store-btn-ghost" href={SITE.github} rel="noopener">
+        <small>{t.githubSmall}</small>
+        <span dir="ltr">GitHub</span>
+      </a>
+    )
+  }
+</div>

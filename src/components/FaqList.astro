@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from 'astro:content';
+import Icon from './Icon.astro';
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const entries = (await getCollection('faq', (e) => e.id.startsWith(`${lang}/`))).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const items = await Promise.all(entries.map(async (e) => ({ e, Content: (await render(e)).Content })));
+---
+<div class="faq-list">
+  {
+    items.map(({ e, Content }) => (
+      <details class="faq-item" id={e.id.split('/')[1].replace(/^\d+-/, '')}>
+        <summary>
+          <span>{e.data.question}</span>
+          <Icon name="plus" size={20} class="faq-icon" />
+        </summary>
+        <div class="faq-answer prose">
+          <Content />
+        </div>
+      </details>
+    ))
+  }
+</div>

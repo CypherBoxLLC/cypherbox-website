@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts('en');
+const groups = [
+  { kind: 'announcement', title: 'Announcements' },
+  { kind: 'tutorial', title: 'Tutorials' },
+  { kind: 'article', title: 'Articles' },
+] as const;
+---
+<Base lang="en" title="Articles and guides | Cypher Box" description="Announcements, tutorials and articles about Cypher Box and Bitcoin self-custody.">
+  <section class="section page-top">
+    <div class="container">
+      <div class="section-head">
+        <h1>Articles and guides</h1>
+        <p class="lead">Announcements, tutorials and articles about Cypher Box and Bitcoin self-custody.</p>
+      </div>
+      {
+        groups.map((g) => {
+          const list = posts.filter((p) => p.data.kind === g.kind);
+          return (
+            list.length > 0 && (
+              <div class="post-group">
+                <h2 class="h3">{g.title}</h2>
+                <div class="post-grid">
+                  {list.map((post) => <PostCard post={post} lang="en" />)}
+                </div>
+              </div>
+            )
+          );
+        })
+      }
+      <p class="muted after-list">Follow new posts with the <a href="/rss.xml">RSS feed</a>.</p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import FaqList from './FaqList.astro';
+import { home } from '../data/home';
+import { SITE } from '../data/site';
+import { localePath, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = home[lang];
+const other: Lang = lang === 'en' ? 'ar' : 'en';
+const more =
+  lang === 'ar'
+    ? { text: 'لم تجد جوابك؟ اسأل مجتمعنا على', link: 'Telegram' }
+    : { text: "Didn't find your answer? Ask our community on", link: 'Telegram' };
+---
+<Base lang={lang} title={`${c.faq.title} | Cypher Box`} description={c.faq.lead} altHref={localePath(other, '/faq/')}>
+  <section class="section page-top">
+    <div class="container narrow">
+      <div class="section-head">
+        <h1>{c.faq.title}</h1>
+        <p class="lead">{c.faq.lead}</p>
+      </div>
+      <FaqList lang={lang} />
+      <p class="muted after-list">{more.text} <a href={SITE.telegram} rel="noopener">{more.link}</a>.</p>
+    </div>
+  </section>
+</Base>

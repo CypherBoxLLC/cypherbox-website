@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui } from '../i18n';
+const t = ui.en;
+---
+<Base lang="en" title={`${t.notFoundTitle} | Cypher Box`} description={t.notFoundText} noindex>
+  <section class="section page-top">
+    <div class="container narrow center">
+      <h1>{t.notFoundTitle}</h1>
+      <p class="lead">{t.notFoundText}</p>
+      <div class="button-row">
+        <a class="btn btn-primary" href="/">{t.home}</a>
+        <a class="btn btn-ghost" href="/articles/">{t.allArticles}</a>
+      </div>
+    </div>
+  </section>
+</Base>

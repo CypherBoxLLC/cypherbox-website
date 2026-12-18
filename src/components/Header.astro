@@ -1,0 +1,47 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { ui, localePath, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  /** The same page in the other language, if there is one. Otherwise the switch goes to its Home. */
+  altHref?: string;
+}
+const { lang, altHref } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'en' ? 'ar' : 'en';
+const links = [
+  { href: localePath(lang, '/#vaults'), label: t.navVaults },
+  { href: '/offline-seed-signing-guide/', label: t.navSigning },
+  { href: '/articles/', label: t.navArticles },
+  { href: localePath(lang, '/faq/'), label: t.navFaq },
+];
+const switchHref = altHref ?? localePath(other, '/');
+---
+<a class="skip" href="#main">{t.skip}</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href={localePath(lang, '/')} aria-label="Cypher Box">
+      <Logo size={34} />
+      <span class="brand-name" dir="ltr">Cypher Box</span>
+    </a>
+    <nav class="nav-desktop" aria-label="Main">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href={switchHref} lang={other} hreflang={other}>
+        <Icon name="globe" size={18} />
+        <span>{t.otherLang}</span>
+      </a>
+      <a class="btn btn-small btn-primary" href={localePath(lang, '/#download')}>{t.getApp}</a>
+      <details class="nav-mobile">
+        <summary aria-label={t.menu}><Icon name="menu" size={22} /></summary>
+        <nav aria-label="Main">
+          {links.map((l) => <a href={l.href}>{l.label}</a>)}
+          <a href={switchHref} lang={other} hreflang={other}>{t.otherLang}</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

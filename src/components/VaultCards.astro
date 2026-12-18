@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import type { HomeCopy } from '../data/home';
+import strike from '../assets/home/strike.png';
+import coinos from '../assets/home/coinos.png';
+import second from '../assets/home/second.png';
+
+interface Props {
+  vaults: HomeCopy['vaults'];
+}
+const { vaults } = Astro.props;
+const partners = {
+  lightning: [
+    { src: strike, alt: 'Strike', h: 18 },
+    { src: coinos, alt: 'CoinOS', h: 20 },
+  ],
+  bark: [{ src: second, alt: 'Second', h: 22, invert: true }],
+  hot: [],
+  cold: [],
+} as const;
+---
+<div class="vault-scale" aria-hidden="true">
+  <span>{vaults.less}</span>
+  <span class="vault-scale-line"></span>
+  <span>{vaults.more}</span>
+</div>
+<ol class="vault-grid">
+  {
+    vaults.cards.map((card, i) => (
+      <li class={`vault-card vault-${card.key}`}>
+        <div class="vault-top">
+          <span class="vault-step">{i + 1}</span>
+          <span class="vault-level">{card.level}</span>
+        </div>
+        <h3>{card.name}</h3>
+        <span class="vault-custody">{card.custody}</span>
+        <p>{card.text}</p>
+        {partners[card.key].length > 0 && (
+          <div class="vault-partners">
+            {partners[card.key].map((p) => (
+              <Image src={p.src} alt={p.alt} height={p.h} class={'invert' in p ? 'partner-logo invert' : 'partner-logo'} />
+            ))}
+          </div>
+        )}
+      </li>
+    ))
+  }
+</ol>
