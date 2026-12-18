@@ -64,6 +64,7 @@ npm ci
 npm run dev        # live preview at http://localhost:4321
 npm run build      # the finished site, in dist/
 npm run serve      # dist/ with the real security headers, at http://127.0.0.1:4322
+npm run check      # after a build: nothing the security policy would block, no dashes or Eastern Arabic digits
 ```
 
 Astro 7.4.1 is pinned because this machine has Node 22.23.3; newer Astro releases need Node 22.23.4 or later.
@@ -75,6 +76,8 @@ Planned setup: the repository on GitHub, connected to Cloudflare Pages.
 - Build command `npm run build`, output folder `dist`, Node version from `.node-version`.
 - Every pull request gets its own preview address, so a change can be checked before it goes live.
 - Merging into `main` publishes the site.
+
+`main` only changes through pull requests. Each one needs an approving review from a code owner (`.github/CODEOWNERS`) and three passing checks from `.github/workflows/pr-checks.yml`: `build` (the site builds and `npm run check` passes), `dependency-review` (no new dependency with a known serious vulnerability) and `gitleaks` (no secrets in the new commits).
 
 The domain's DNS has to point at Cloudflare before the switch. Copy the existing records first (Titan email MX, SPF and DKIM, and `notifications.cypherbox.io`) so email and app notifications keep working.
 

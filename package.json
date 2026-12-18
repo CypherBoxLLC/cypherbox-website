@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "serve": "node scripts/serve-dist.mjs"
+    "serve": "node scripts/serve-dist.mjs",
+    "check": "node scripts/check-site.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "4.0.20",
