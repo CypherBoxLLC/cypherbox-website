@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import StoreButtons from './StoreButtons.astro';
 import VaultCards from './VaultCards.astro';
+import Showcase from './Showcase.astro';
 import PostCard from './PostCard.astro';
 import FaqList from './FaqList.astro';
 import VideoEmbed from './VideoEmbed.astro';
@@ -12,7 +13,6 @@ import { home } from '../data/home';
 import { SITE } from '../data/site';
 import { ui, localePath, type Lang } from '../i18n';
 import { getPosts } from '../lib/posts';
-import appInHand from '../assets/home/app-in-hand.png';
 import tutorialThumb from '../assets/home/tutorial-thumb.jpg';
 import signingCover from '../content/posts/en/offline-seed-signing-guide/images/seed-signing-cover.png';
 
@@ -28,7 +28,7 @@ const latest = [...(await getPosts(lang)), ...(lang === 'ar' ? await getPosts('e
 ---
 <Base lang={lang} title={c.title} description={c.description} altHref={localePath(other, '/')}>
   <section class="hero">
-    <div class="container hero-grid">
+    <div class="container hero-inner">
       <div class="hero-text">
         <p class="eyebrow">{c.hero.eyebrow}</p>
         <h1>{c.hero.title}</h1>
@@ -37,16 +37,6 @@ const latest = [...(await getPosts(lang)), ...(lang === 'ar' ? await getPosts('e
           <StoreButtons lang={lang} />
         </div>
         <p class="muted small">{c.hero.note}</p>
-      </div>
-      <div class="hero-visual">
-        <Image
-          src={appInHand}
-          alt={c.hero.imageAlt}
-          widths={[420, 829]}
-          sizes="(max-width: 900px) 80vw, 460px"
-          loading="eager"
-          fetchpriority="high"
-        />
       </div>
     </div>
   </section>
@@ -58,7 +48,13 @@ const latest = [...(await getPosts(lang)), ...(lang === 'ar' ? await getPosts('e
         <h2>{c.vaults.title}</h2>
         <p class="lead">{c.vaults.lead}</p>
       </div>
-      <VaultCards vaults={c.vaults} />
+      <VaultCards vaults={c.vaults} lang={lang} />
+    </div>
+  </section>
+
+  <section class="section section-showcase" id="inside">
+    <div class="container">
+      <Showcase showcase={c.showcase} lang={lang} />
     </div>
   </section>
 

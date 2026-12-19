@@ -1,0 +1,39 @@
+---
+// The vault send screen when only part of a capsule is sent, as the app lays it out: the capsule picked, what the
+// recipient gets, the change capsule that comes back, where that change goes, and the network fee.
+import AppCapsule from './AppCapsule.astro';
+import Icon from '../Icon.astro';
+import { appUi, capsuleAmount } from '../../data/appui';
+import type { Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const u = appUi[lang];
+const from = 640_000;
+const sent = 150_000;
+const fee = 420;
+const change = from - sent - fee;
+---
+<div class="app-sheet">
+  <p class="app-label">{u.capsulesSelected}</p>
+  <div class="app-line"><AppCapsule sats={from} /><span class="app-num">{capsuleAmount(from, lang)}</span></div>
+  <div class="app-split">
+    <div>
+      <p class="app-label">{u.recipientGets}</p>
+      <strong class="app-num">{capsuleAmount(sent, lang)}</strong>
+      <AppCapsule sats={sent} />
+    </div>
+    <div>
+      <p class="app-label">{u.changeCapsule}</p>
+      <strong class="app-num app-hot">{capsuleAmount(change, lang)}</strong>
+      <AppCapsule sats={change} />
+    </div>
+  </div>
+  <div class="app-line app-sweep">
+    <span class="app-label">{u.sweepChangeTo}</span>
+    <span class="app-chip">{u.hotVault}<Icon name="check" size={12} /></span>
+  </div>
+  <p class="app-label">{u.networkFee} <strong class="app-num">~ {capsuleAmount(fee, lang)}</strong></p>
+</div>

@@ -1,14 +1,22 @@
 ---
+// The Home page's boxes, one per way of holding Bitcoin plus the offline signer, each topped with that part of the
+// app as the app itself draws it (src/components/app/).
 import { Image } from 'astro:assets';
 import type { HomeCopy } from '../data/home';
+import type { Lang } from '../i18n';
+import LightningRings from './app/LightningRings.astro';
+import BarkCard from './app/BarkCard.astro';
+import VaultCard from './app/VaultCard.astro';
+import SignerHome from './app/SignerHome.astro';
 import strike from '../assets/home/strike.png';
 import coinos from '../assets/home/coinos.png';
 import second from '../assets/home/second.png';
 
 interface Props {
   vaults: HomeCopy['vaults'];
+  lang: Lang;
 }
-const { vaults } = Astro.props;
+const { vaults, lang } = Astro.props;
 const partners = {
   lightning: [
     { src: strike, alt: 'Strike', h: 18 },
@@ -17,6 +25,7 @@ const partners = {
   bark: [{ src: second, alt: 'Second', h: 22, invert: true }],
   hot: [],
   cold: [],
+  signing: [],
 } as const;
 ---
 <div class="vault-scale" aria-hidden="true">
@@ -28,6 +37,13 @@ const partners = {
   {
     vaults.cards.map((card, i) => (
       <li class={`vault-card vault-${card.key}`}>
+        <div class="vault-app" aria-hidden="true">
+          {card.key === 'lightning' && <LightningRings lang={lang} />}
+          {card.key === 'bark' && <BarkCard lang={lang} />}
+          {card.key === 'hot' && <VaultCard lang={lang} kind="hot" />}
+          {card.key === 'cold' && <VaultCard lang={lang} kind="cold" />}
+          {card.key === 'signing' && <SignerHome lang={lang} />}
+        </div>
         <div class="vault-top">
           <span class="vault-step">{i + 1}</span>
           <span class="vault-level">{card.level}</span>
