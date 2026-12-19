@@ -1,0 +1,37 @@
+---
+// Home's Strike fiat card, as the app's StrikeView draws it: on one side the amount of bitcoin to trade as a capsule,
+// with ₿UY under it; on the other the fiat balance, with SELL under it; and + and − to change the amount.
+import AppCapsule from './AppCapsule.astro';
+import Icon from '../Icon.astro';
+import { appUi } from '../../data/appui';
+import type { Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const u = appUi[lang];
+const sats = 50_000;
+---
+<div class="app-fiat">
+  <div class="app-fiat-card">
+    <div class="app-fiat-side">
+      <div class="app-fiat-capsule">
+        <AppCapsule sats={sats} />
+        <strong class="app-num">{`${sats.toLocaleString('en-US')} ${u.sats}`}</strong>
+      </div>
+      <span class="app-btn app-btn-raised">{u.buy}</span>
+    </div>
+    <div class="app-fiat-side">
+      <div class="app-fiat-balance">
+        <strong>{u.fiatBalance}</strong>
+        <strong class="app-num">$250.00</strong>
+      </div>
+      <span class="app-btn app-btn-raised">{u.sell}</span>
+    </div>
+  </div>
+  <div class="app-fiat-steps">
+    <span class="app-btn-raised"><Icon name="plus" size={18} /></span>
+    <span class="app-btn-raised"><Icon name="minus" size={18} /></span>
+  </div>
+</div>

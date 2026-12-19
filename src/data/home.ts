@@ -3,12 +3,13 @@
 // التوقيع المعزول، وصائي، لاوصائي، عبارة الاسترداد، سات) and uses the digits 1 2 3.
 import type { Lang } from '../i18n';
 
-export type VaultKey = 'lightning' | 'bark' | 'hot' | 'cold';
+export type VaultKey = 'lightning' | 'bark' | 'hot' | 'cold' | 'signing';
+export type ShowcaseKey = 'split' | 'consolidate' | 'swap' | 'strike';
 
 export interface HomeCopy {
   title: string;
   description: string;
-  hero: { eyebrow: string; title: string; lead: string; note: string; imageAlt: string };
+  hero: { eyebrow: string; title: string; lead: string; note: string };
   vaults: {
     eyebrow: string;
     title: string;
@@ -18,6 +19,13 @@ export interface HomeCopy {
     cards: { key: VaultKey; level: string; name: string; custody: string; text: string }[];
   };
   features: { title: string; items: { icon: 'capsule' | 'node' | 'code'; title: string; text: string }[] };
+  showcase: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    capsules: { title: string; text: string; legendTitle: string; legend: string[]; legendNote: string };
+    items: { key: ShowcaseKey; title: string; text: string; note?: string }[];
+  };
   signing: { eyebrow: string; title: string; text: string; bullets: string[]; cta: string; imageAlt: string };
   video: { title: string; text: string; play: string; privacy: string };
   articles: { title: string; note: string };
@@ -35,11 +43,10 @@ export const home: Record<Lang, HomeCopy> = {
       title: 'Bitcoin self-custody, one step at a time',
       lead: 'Start with near zero-fee Lightning payments. When your balance grows, Cypher Box helps you move it into vaults where you hold the keys.',
       note: 'For iPhone and Android. MIT licensed.',
-      imageAlt: 'The Cypher Box app on a phone, showing Strike and CoinOS Lightning balances and a Hot Vault',
     },
     vaults: {
       eyebrow: 'How it works',
-      title: 'Four ways to hold Bitcoin, in one app',
+      title: 'Four ways to hold Bitcoin, plus an offline signer',
       lead: 'Each step trades a little convenience for more control. Set a withdrawal threshold, and Cypher Box tells you when your Lightning balance is big enough to move into a vault.',
       more: 'More control',
       less: 'Easier',
@@ -72,6 +79,13 @@ export const home: Record<Lang, HomeCopy> = {
           custody: 'Self-custodial, keys offline',
           text: "Long-term savings that only move with your signer's approval: an air-gapped hardware wallet, or a spare Android phone in Offline Seed-Signing mode.",
         },
+        {
+          key: 'signing',
+          level: 'Advanced',
+          name: 'Offline Seed-Signing',
+          custody: 'Offline, keeps no seed',
+          text: "Turn a spare Android phone into your Cold Vault's signer. It makes your seed from your own dice rolls, signs only while the phone is offline, and forgets the seed after each signature.",
+        },
       ],
     },
     features: {
@@ -91,6 +105,41 @@ export const home: Record<Lang, HomeCopy> = {
           icon: 'code',
           title: 'Free and open source',
           text: 'MIT licensed. Read the code, build the app yourself, and send us your improvements.',
+        },
+      ],
+    },
+    showcase: {
+      eyebrow: 'Inside the app',
+      title: 'See what each part does',
+      lead: "Drawn from the app's own screens, with sample amounts.",
+      capsules: {
+        title: 'Every coin is a capsule',
+        text: 'Each coin in your Hot and Cold Vaults shows up as a capsule. You see its size at a glance, give it a label, and pick exactly which capsules a payment spends. That way you keep small coins apart from your savings, and you choose between lower fees and more privacy.',
+        legendTitle: 'What the colours mean',
+        legend: ['Under 100K sats', '100K to 1.1M sats', '1.1M to 11M sats', '0.11 to 1.1 BTC', '1.1 to 11 BTC', '11 BTC or more'],
+        legendNote: 'The segments inside a capsule show where it sits within its colour.',
+      },
+      items: [
+        {
+          key: 'split',
+          title: 'Split send',
+          text: 'Send part of a capsule. The rest comes back to you as a change capsule, and you choose where it goes: back to the same vault, to your Hot Vault, or to a Lightning Account for spending.',
+        },
+        {
+          key: 'consolidate',
+          title: 'Consolidation',
+          text: 'When network fees are low, merge many small capsules into one bigger capsule, so spending it later costs less. Merging links those coins to each other, so leave out any you want to keep apart.',
+        },
+        {
+          key: 'swap',
+          title: 'Swaps',
+          text: 'Move sats between Strike, CoinOS and your Bark Vault over Lightning, in a few taps. Normal Lightning routing fees apply.',
+        },
+        {
+          key: 'strike',
+          title: 'Buy and sell with Strike, and a fiat balance',
+          text: 'If you have a Strike account, its fiat balance sits next to your bitcoin on the Home screen. Pick an amount with + and −, then press BUY to buy bitcoin with your fiat balance, or SELL to turn bitcoin back into it.',
+          note: 'Strike is not available in every country.',
         },
       ],
     },
@@ -131,11 +180,10 @@ export const home: Record<Lang, HomeCopy> = {
       title: 'الحفظ الذاتي للبيتكوين، خطوة بخطوة',
       lead: 'ابدأ بمدفوعات البرق شبه المجانية. وعندما يكبر رصيدك، يساعدك Cypher Box على نقله إلى خزائن تملك أنت مفاتيحها.',
       note: 'على iPhone وAndroid. برخصة MIT.',
-      imageAlt: 'تطبيق Cypher Box على هاتف، يعرض رصيدي البرق في Strike وCoinOS والخزنة الساخنة',
     },
     vaults: {
       eyebrow: 'كيف يعمل',
-      title: 'أربع طرق لحفظ البيتكوين في تطبيق واحد',
+      title: 'أربع طرق لحفظ البيتكوين، وجهاز توقيع معزول',
       lead: 'كل خطوة تمنحك تحكمًا أكبر مقابل قليل من الراحة. حدّد حد السحب، وسينبّهك Cypher Box عندما يكبر رصيدك في حساب البرق بما يكفي لنقله إلى خزنة.',
       more: 'تحكم أكبر',
       less: 'أسهل',
@@ -168,6 +216,13 @@ export const home: Record<Lang, HomeCopy> = {
           custody: 'لاوصائي، والمفاتيح دون اتصال',
           text: 'مدخرات طويلة الأجل لا تتحرك إلا بموافقة جهاز التوقيع: محفظة عتادية معزولة عن الشبكة، أو هاتف Android احتياطي في وضع التوقيع المعزول.',
         },
+        {
+          key: 'signing',
+          level: 'متقدم',
+          name: 'التوقيع المعزول',
+          custody: 'دون اتصال، ولا يحفظ عبارة الاسترداد',
+          text: 'حوّل هاتف Android احتياطيًا إلى جهاز التوقيع لخزنتك الباردة. ينشئ عبارة الاسترداد من رميات النرد بنفسك، ولا يوقّع إلا والهاتف غير متصل، ثم ينسى عبارة الاسترداد بعد كل توقيع.',
+        },
       ],
     },
     features: {
@@ -187,6 +242,41 @@ export const home: Record<Lang, HomeCopy> = {
           icon: 'code',
           title: 'مجاني ومفتوح المصدر',
           text: 'برخصة MIT. اقرأ الشيفرة، وابنِ التطبيق بنفسك، وأرسل لنا تحسيناتك.',
+        },
+      ],
+    },
+    showcase: {
+      eyebrow: 'داخل التطبيق',
+      title: 'شاهد ما يفعله كل جزء',
+      lead: 'هذه الشاشات مرسومة كما يعرضها التطبيق، بمبالغ للتوضيح فقط.',
+      capsules: {
+        title: 'كل عملة كبسولة',
+        text: 'تظهر كل عملة في خزنتك الساخنة والباردة على شكل كبسولة. ترى حجمها بنظرة واحدة، وتضع لها وسمًا، وتختار بالضبط أي الكبسولات تدفع منها. بهذا تُبقي العملات الصغيرة بعيدًا عن مدخراتك، وتختار بين رسوم أقل وخصوصية أكبر.',
+        legendTitle: 'ماذا تعني الألوان',
+        legend: ['أقل من 100K سات', 'من 100K إلى 1.1M سات', 'من 1.1M إلى 11M سات', 'من 0.11 إلى 1.1 بيتكوين', 'من 1.1 إلى 11 بيتكوين', '11 بيتكوين أو أكثر'],
+        legendNote: 'الأجزاء داخل الكبسولة تبيّن أين يقع حجمها ضمن لونها.',
+      },
+      items: [
+        {
+          key: 'split',
+          title: 'الإرسال الجزئي',
+          text: 'أرسل جزءًا من كبسولة، ويعود إليك الباقي في كبسولة الباقي. أنت تختار أين يذهب: إلى الخزنة نفسها، أو إلى خزنتك الساخنة، أو إلى حساب البرق لتنفقه.',
+        },
+        {
+          key: 'consolidate',
+          title: 'الدمج',
+          text: 'عندما تكون رسوم الشبكة منخفضة، ادمج كبسولات صغيرة كثيرة في كبسولة واحدة أكبر، فيصبح إنفاقها لاحقًا أرخص. الدمج يربط هذه العملات ببعضها، لذا اترك خارجه أي عملة تريد إبقاءها منفصلة.',
+        },
+        {
+          key: 'swap',
+          title: 'المبادلة',
+          text: 'انقل السات بين Strike وCoinOS وخزنة Bark عبر البرق ببضع نقرات، مع رسوم التوجيه المعتادة في شبكة البرق.',
+        },
+        {
+          key: 'strike',
+          title: 'الشراء والبيع مع Strike، ورصيد الفيات',
+          text: 'إذا كان لديك حساب في Strike، يظهر رصيد الفيات بجانب البيتكوين في الشاشة الرئيسية. اختر المبلغ بزرّي + و−، ثم اضغط شراء لتشتري بيتكوين من رصيد الفيات، أو بيع لتحوّل البيتكوين إليه.',
+          note: 'Strike غير متاح في كل البلدان.',
         },
       ],
     },

@@ -1,0 +1,41 @@
+---
+// One capsule as the app draws it (src/components/VaultCapsules): a white-outlined pill holding a bar of ten
+// segments. The colour says which size band the coin is in, and the filled segments say how far into that band it
+// is. The colours, bands and segment shapes are read from the app's capsule images (bluecapsule.png … mask10.png).
+import { capsuleLook } from '../../lib/capsules';
+
+interface Props {
+  sats: number;
+  /** Unconfirmed: the app pulses a gold ring around it. */
+  pending?: boolean;
+  class?: string;
+}
+const { sats, pending = false, class: className } = Astro.props;
+const { band, filled } = capsuleLook(sats);
+// Each capsule needs its own gradient id, since a page shows many of them.
+const id = `cap-${Math.random().toString(36).slice(2, 9)}`;
+const cells = Array.from({ length: 10 }, (_, i) => ({ x: 4 + i * 10, w: i === 9 ? 10 : 8, on: i < filled }));
+---
+<svg
+  class:list={['app-capsule', pending && 'app-capsule-pending', className]}
+  viewBox="0 0 108 24"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="4" y1="0" x2="104" y2="0">
+      <stop offset="0" stop-color={band.from} />
+      <stop offset="1" stop-color={band.to} />
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="106" height="22" rx="8" fill="none" stroke="#fff" stroke-width="2" />
+  {
+    cells.map((c) =>
+      c.on ? (
+        <rect x={c.x} y="6" width={c.w} height="12" rx="1.2" fill={`url(#${id})`} />
+      ) : (
+        <rect x={c.x + 0.6} y="6.6" width={c.w - 1.2} height="10.8" rx="1" fill="none" stroke={`url(#${id})`} stroke-width="1.2" />
+      ),
+    )
+  }
+</svg>
