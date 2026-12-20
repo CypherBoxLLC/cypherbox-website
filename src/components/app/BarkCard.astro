@@ -21,7 +21,7 @@ const slots: ('red' | 'orange' | 'white' | 'green' | 'empty')[] = ['red', 'red',
   <Image src={watermark} alt="" class="app-bark-watermark" height={84} />
   <div class="app-bark-row">
     <span class="app-bark-title"><Icon name="boat" size={18} />{u.barkVault}</span>
-    <Image src={second} alt="Second" class="app-bark-second" height={26} />
+    <Image src={second} alt="Second" class="app-bark-second" height={26} densities={[1, 2, 3]} format="png" />
   </div>
   <div class="app-bark-row app-bark-balance">
     <strong>{shortSats(254_000, lang)}</strong>

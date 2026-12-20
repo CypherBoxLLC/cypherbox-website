@@ -1,6 +1,6 @@
 ---
 // A vault's Capsules tab, as the app lays it out: columns Capsules, Size, Label and Select, the total of the ticked
-// capsules, and the buttons that act on them.
+// capsules, and the four buttons that act on them (in the Cold Vault the last one reads Move to Hot Vault).
 import AppCapsule from './AppCapsule.astro';
 import Icon from '../Icon.astro';
 import { appUi, capsuleAmount } from '../../data/appui';
@@ -39,8 +39,9 @@ const picked = rows.filter((r) => r.on).reduce((a, r) => a + r.sats, 0);
   }
   <p class="app-caps-total">{u.selectedSize} <strong class="app-num">{capsuleAmount(picked, lang)}</strong></p>
   <div class="app-caps-actions">
-    <span class="app-btn app-btn-on">{u.consolidate}</span>
     <span class="app-btn">{u.send}</span>
+    <span class="app-btn">{u.topUp}</span>
+    <span class="app-btn app-btn-on">{u.consolidate}</span>
     <span class="app-btn">{u.moveToCold}</span>
   </div>
 </div>

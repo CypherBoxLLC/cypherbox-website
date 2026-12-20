@@ -1,0 +1,28 @@
+---
+// Home's Withdraw sheet, as the app lays it out (src/screens/HomeScreen/WithdrawList): a Lightning provider to
+// withdraw from (Strike, CoinOS or the Bark Vault), a vault on the Bitcoin network to send to, and Next. Top-up is
+// the same choice the other way round, from a vault's capsules to a provider.
+import PickTile from './PickTile.astro';
+import { appUi } from '../../data/appui';
+import type { Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const u = appUi[lang];
+---
+<div class="app-sheet app-pick">
+  <p class="app-pick-title">{u.withdrawFrom}</p>
+  <div class="app-pick-tiles">
+    <PickTile kind="strike" lang={lang} />
+    <PickTile kind="coinos" lang={lang} on />
+    <PickTile kind="bark" lang={lang} />
+  </div>
+  <p class="app-pick-title">{u.sendTo}</p>
+  <div class="app-pick-tiles app-pick-two">
+    <PickTile kind="hot" lang={lang} on />
+    <PickTile kind="cold" lang={lang} />
+  </div>
+  <span class="app-btn app-btn-wide">{u.next}</span>
+</div>

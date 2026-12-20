@@ -33,10 +33,12 @@ export interface AppUi {
   batchCapsules: string;
   batchedSize: string;
   total: string;
-  swapFrom: string;
+  withdrawFrom: string;
+  topupFrom: string;
+  topupTo: string;
   sendTo: string;
+  depositTo: string;
   next: string;
-  lightningSwap: string;
   fiatBalance: string;
   buy: string;
   sell: string;
@@ -74,10 +76,12 @@ export const appUi: Record<Lang, AppUi> = {
     batchCapsules: 'Batch Capsules',
     batchedSize: 'Batched capsule size:',
     total: 'Total: {amount}',
-    swapFrom: 'SWAP FROM',
+    withdrawFrom: 'WITHDRAW FROM',
+    topupFrom: 'TOP-UP FROM',
+    topupTo: 'TOP-UP TO',
     sendTo: 'SEND TO',
+    depositTo: 'DEPOSIT TO',
     next: 'Next',
-    lightningSwap: 'Lightning Swap',
     fiatBalance: 'Fiat Balance',
     buy: '₿UY',
     sell: 'SELL',
@@ -113,10 +117,12 @@ export const appUi: Record<Lang, AppUi> = {
     batchCapsules: 'تجميع الكبسولات',
     batchedSize: 'حجم الكبسولة المجمّعة:',
     total: 'الإجمالي: {amount}',
-    swapFrom: 'المبادلة من',
+    withdrawFrom: 'السحب من',
+    topupFrom: 'الشحن من',
+    topupTo: 'الشحن إلى',
     sendTo: 'الإرسال إلى',
+    depositTo: 'الإيداع إلى',
     next: 'التالي',
-    lightningSwap: 'مبادلة البرق',
     fiatBalance: 'رصيد الفيات',
     buy: 'شراء',
     sell: 'بيع',

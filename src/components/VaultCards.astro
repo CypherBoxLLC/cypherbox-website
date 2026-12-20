@@ -54,7 +54,7 @@ const partners = {
         {partners[card.key].length > 0 && (
           <div class="vault-partners">
             {partners[card.key].map((p) => (
-              <Image src={p.src} alt={p.alt} height={p.h} class={'invert' in p ? 'partner-logo invert' : 'partner-logo'} />
+              <Image src={p.src} alt={p.alt} height={p.h} class={'invert' in p ? 'partner-logo invert' : 'partner-logo'} densities={[1, 2, 3]} format="png" />
             ))}
           </div>
         )}

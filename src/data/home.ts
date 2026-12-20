@@ -4,7 +4,7 @@
 import type { Lang } from '../i18n';
 
 export type VaultKey = 'lightning' | 'bark' | 'hot' | 'cold' | 'signing';
-export type ShowcaseKey = 'split' | 'consolidate' | 'swap' | 'strike';
+export type ShowcaseKey = 'onchain' | 'strike';
 
 export interface HomeCopy {
   title: string;
@@ -23,7 +23,6 @@ export interface HomeCopy {
     eyebrow: string;
     title: string;
     lead: string;
-    capsules: { title: string; text: string; legendTitle: string; legend: string[]; legendNote: string };
     items: { key: ShowcaseKey; title: string; text: string; note?: string }[];
   };
   signing: { eyebrow: string; title: string; text: string; bullets: string[]; cta: string; imageAlt: string };
@@ -84,7 +83,7 @@ export const home: Record<Lang, HomeCopy> = {
           level: 'Advanced',
           name: 'Offline Seed-Signing',
           custody: 'Offline, keeps no seed',
-          text: "Turn a spare Android phone into your Cold Vault's signer. It makes your seed from your own dice rolls, signs only while the phone is offline, and forgets the seed after each signature.",
+          text: "Turn a spare Android phone into your Cold Vault's signer. It makes your seed from your own dice rolls, signs only while the phone is offline, and wipes the seed after each signature.",
         },
       ],
     },
@@ -112,33 +111,17 @@ export const home: Record<Lang, HomeCopy> = {
       eyebrow: 'Inside the app',
       title: 'See what each part does',
       lead: "Drawn from the app's own screens, with sample amounts.",
-      capsules: {
-        title: 'Every coin is a capsule',
-        text: 'Each coin in your Hot and Cold Vaults shows up as a capsule. You see its size at a glance, give it a label, and pick exactly which capsules a payment spends. That way you keep small coins apart from your savings, and you choose between lower fees and more privacy.',
-        legendTitle: 'What the colours mean',
-        legend: ['Under 100K sats', '100K to 1.1M sats', '1.1M to 11M sats', '0.11 to 1.1 BTC', '1.1 to 11 BTC', '11 BTC or more'],
-        legendNote: 'The segments inside a capsule show where it sits within its colour.',
-      },
       items: [
         {
-          key: 'split',
-          title: 'Split send',
-          text: 'Send part of a capsule. The rest comes back to you as a change capsule, and you choose where it goes: back to the same vault, to your Hot Vault, or to a Lightning Account for spending.',
-        },
-        {
-          key: 'consolidate',
-          title: 'Consolidation',
-          text: 'When network fees are low, merge many small capsules into one bigger capsule, so spending it later costs less. Merging links those coins to each other, so leave out any you want to keep apart.',
-        },
-        {
-          key: 'swap',
-          title: 'Swaps',
-          text: 'Move sats between Strike, CoinOS and your Bark Vault over Lightning, in a few taps. Normal Lightning routing fees apply.',
+          key: 'onchain',
+          title: 'Swaps between Lightning and on-chain',
+          text: 'Move sats between your Lightning Accounts and your vaults on the Bitcoin network. Withdraw sends them from Strike, CoinOS or your Bark Vault to your Hot or Cold Vault, and Top-up sends capsules the other way. Using more than one provider spreads the risk: if one of them has trouble, only the part of your balance you keep there is affected.',
+          note: 'Strike and CoinOS are not available in every country.',
         },
         {
           key: 'strike',
-          title: 'Buy and sell with Strike, and a fiat balance',
-          text: 'If you have a Strike account, its fiat balance sits next to your bitcoin on the Home screen. Pick an amount with + and −, then press BUY to buy bitcoin with your fiat balance, or SELL to turn bitcoin back into it.',
+          title: 'Strike: buy, sell and send to your Cold Vault',
+          text: 'If you have a Strike account, you can log in with your email, and Strike sends you a confirmation code (no password). Your Strike Lightning Account then shows on the Home screen, with its fiat balance next to your bitcoin. Pick an amount with + and −, then press BUY to buy bitcoin with your fiat balance, or SELL to turn bitcoin back into it. When you buy, you choose where the bitcoin goes: it can stay in Strike, or go on-chain straight to your Cold Vault.',
           note: 'Strike is not available in every country.',
         },
       ],
@@ -221,7 +204,7 @@ export const home: Record<Lang, HomeCopy> = {
           level: 'متقدم',
           name: 'التوقيع المعزول',
           custody: 'دون اتصال، ولا يحفظ عبارة الاسترداد',
-          text: 'حوّل هاتف Android احتياطيًا إلى جهاز التوقيع لخزنتك الباردة. ينشئ عبارة الاسترداد من رميات النرد بنفسك، ولا يوقّع إلا والهاتف غير متصل، ثم ينسى عبارة الاسترداد بعد كل توقيع.',
+          text: 'حوّل هاتف Android احتياطيًا إلى جهاز التوقيع لخزنتك الباردة. ينشئ عبارة الاسترداد من رميات النرد بنفسك، ولا يوقّع إلا والهاتف غير متصل، ثم يمسح عبارة الاسترداد بعد كل توقيع.',
         },
       ],
     },
@@ -249,33 +232,17 @@ export const home: Record<Lang, HomeCopy> = {
       eyebrow: 'داخل التطبيق',
       title: 'شاهد ما يفعله كل جزء',
       lead: 'هذه الشاشات مرسومة كما يعرضها التطبيق، بمبالغ للتوضيح فقط.',
-      capsules: {
-        title: 'كل عملة كبسولة',
-        text: 'تظهر كل عملة في خزنتك الساخنة والباردة على شكل كبسولة. ترى حجمها بنظرة واحدة، وتضع لها وسمًا، وتختار بالضبط أي الكبسولات تدفع منها. بهذا تُبقي العملات الصغيرة بعيدًا عن مدخراتك، وتختار بين رسوم أقل وخصوصية أكبر.',
-        legendTitle: 'ماذا تعني الألوان',
-        legend: ['أقل من 100K سات', 'من 100K إلى 1.1M سات', 'من 1.1M إلى 11M سات', 'من 0.11 إلى 1.1 بيتكوين', 'من 1.1 إلى 11 بيتكوين', '11 بيتكوين أو أكثر'],
-        legendNote: 'الأجزاء داخل الكبسولة تبيّن أين يقع حجمها ضمن لونها.',
-      },
       items: [
         {
-          key: 'split',
-          title: 'الإرسال الجزئي',
-          text: 'أرسل جزءًا من كبسولة، ويعود إليك الباقي في كبسولة الباقي. أنت تختار أين يذهب: إلى الخزنة نفسها، أو إلى خزنتك الساخنة، أو إلى حساب البرق لتنفقه.',
-        },
-        {
-          key: 'consolidate',
-          title: 'الدمج',
-          text: 'عندما تكون رسوم الشبكة منخفضة، ادمج كبسولات صغيرة كثيرة في كبسولة واحدة أكبر، فيصبح إنفاقها لاحقًا أرخص. الدمج يربط هذه العملات ببعضها، لذا اترك خارجه أي عملة تريد إبقاءها منفصلة.',
-        },
-        {
-          key: 'swap',
-          title: 'المبادلة',
-          text: 'انقل السات بين Strike وCoinOS وخزنة Bark عبر البرق ببضع نقرات، مع رسوم التوجيه المعتادة في شبكة البرق.',
+          key: 'onchain',
+          title: 'المبادلة بين البرق وشبكة البيتكوين',
+          text: 'انقل السات بين حسابات البرق وخزائنك على شبكة البيتكوين. السحب يرسلها من Strike أو CoinOS أو خزنة Bark إلى خزنتك الساخنة أو الباردة، والشحن يرسل الكبسولات في الاتجاه المعاكس. وعندما تستخدم أكثر من مزوّد، تتوزّع المخاطر: إذا واجه أحدهم مشكلة، لا يتأثر إلا الجزء الذي تحتفظ به عنده.',
+          note: 'Strike وCoinOS غير متاحين في كل البلدان.',
         },
         {
           key: 'strike',
-          title: 'الشراء والبيع مع Strike، ورصيد الفيات',
-          text: 'إذا كان لديك حساب في Strike، يظهر رصيد الفيات بجانب البيتكوين في الشاشة الرئيسية. اختر المبلغ بزرّي + و−، ثم اضغط شراء لتشتري بيتكوين من رصيد الفيات، أو بيع لتحوّل البيتكوين إليه.',
+          title: 'الشراء والبيع مع Strike، والإرسال إلى خزنتك الباردة',
+          text: 'إذا كان لديك حساب في Strike، يمكنك تسجيل الدخول ببريدك الإلكتروني، ويرسل لك Strike رمز تأكيد (بلا كلمة مرور). بعدها يظهر حساب البرق في Strike على الشاشة الرئيسية، ورصيد الفيات بجانب البيتكوين. اختر المبلغ بزرّي + و−، ثم اضغط شراء لتشتري بيتكوين من رصيد الفيات، أو بيع لتحوّل البيتكوين إليه. وعندما تشتري، تختار أين يذهب البيتكوين: يبقى في Strike، أو يذهب مباشرة إلى خزنتك الباردة على شبكة البيتكوين.',
           note: 'Strike غير متاح في كل البلدان.',
         },
       ],

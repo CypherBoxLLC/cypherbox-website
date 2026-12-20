@@ -395,10 +395,11 @@ img {
 }
 .store-btn {
   display: inline-flex;
-  flex-direction: column;
-  justify-content: center;
+  align-items: center;
+  gap: 11px;
   min-width: 158px;
-  padding: 9px 20px 10px;
+  padding-block: 9px 10px;
+  padding-inline: 16px 20px;
   border-radius: 14px;
   background: var(--white);
   color: #000;
@@ -410,11 +411,18 @@ img {
 .store-btn:hover {
   transform: translateY(-1px);
 }
+.store-btn svg {
+  flex: none;
+}
+.store-btn-text {
+  display: flex;
+  flex-direction: column;
+}
 .store-btn small {
   font-size: 0.72rem;
   font-weight: 400;
 }
-.store-btn span {
+.store-btn-name {
   font-family: var(--font-head);
   font-size: 1.2rem;
   font-weight: 700;
@@ -1294,7 +1302,7 @@ img {
   text-align: center;
 }
 .app-caps-row .app-capsule {
-  width: 86%;
+  width: 64px;
 }
 .app-caps-label {
   color: #cfcfcf;
@@ -1400,31 +1408,36 @@ img {
   color: #888;
 }
 
-/* Swap sheet */
-.app-swap-title {
+/* Pickers: the Withdraw sheet and BUY's "Deposit to" */
+.app-pick-title {
   margin: 4px 0 0;
   text-align: center;
   font-size: 15px;
   font-weight: 700;
 }
-.app-swap-tiles {
+.app-pick-tiles {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
   margin-bottom: 6px;
 }
+.app-pick-two {
+  grid-template-columns: repeat(2, 1fr);
+}
 .app-tile {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 6px;
   height: 54px;
+  padding: 0 6px;
   border: 2px solid transparent;
   border-radius: 14px;
   background: #262626;
   box-shadow: 4px 4px 8px rgba(4, 4, 4, 0.8);
   font-size: 13px;
   font-weight: 700;
+  white-space: nowrap;
 }
 .app-tile img {
   width: auto;
@@ -1432,11 +1445,53 @@ img {
   height: 16px;
   object-fit: contain;
 }
+.app-tile .app-tile-shield {
+  height: 20px;
+}
 .app-tile.on {
   border-color: #ff2fc5;
 }
-.app-tile-ark.on {
+.app-tile-bark.on {
   border-color: #fff;
+}
+.app-tile-hot.on {
+  border-color: #23c47f;
+}
+.app-tile-cold.on {
+  border-color: #1693ed;
+}
+
+/* Strike: its ring and the fiat card side by side, "Deposit to" under them */
+.app-strike {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 360px);
+  justify-content: center;
+  align-items: center;
+  gap: 22px 20px;
+  width: 100%;
+}
+.app-strike .app-deposit {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  max-width: 400px;
+}
+.app-strike .app-ring {
+  width: 130px;
+  max-width: none;
+}
+.app-deposit .app-tile {
+  height: 44px;
+  background: #171717;
+}
+.app-deposit-label {
+  margin: 0 0 8px;
+  color: #888;
+  font-size: 11px;
+  font-weight: 700;
+}
+[lang='en'] .app-deposit-label {
+  letter-spacing: 0.6px;
 }
 
 /* Strike fiat card (StrikeView) */
@@ -1503,23 +1558,171 @@ img {
 .section-showcase {
   padding-top: 24px;
 }
-.show-capsules {
+/* Capsules: the Home section and the /capsules/ page */
+.caps-home {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+.caps-home h2 {
+  margin-bottom: 14px;
+}
+.caps-home h3 {
+  margin: 28px 0 16px;
+  font-size: 1.1rem;
+}
+.caps-home-lead {
+  color: #cfcfcf;
+}
+.caps-home-actions h3 {
+  margin-top: 0;
+}
+.caps-home-actions .btn {
+  margin-top: 26px;
+}
+.caps-funcs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+}
+.caps-funcs li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.caps-funcs div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.caps-funcs span {
+  color: var(--muted);
+}
+.caps-func-icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--pink);
+}
+.caps-page-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+.caps-page-intro h2 {
+  margin-bottom: 18px;
+}
+.caps-tiers {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+.caps-tiers li {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.caps-tiers .app-capsule {
+  flex: none;
+  width: 64px;
+}
+.caps-tiers div {
+  display: flex;
+  flex-direction: column;
+}
+.caps-tiers span {
+  color: var(--muted);
+}
+.caps-plain {
+  list-style: none;
+  margin: 0 0 72px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+.caps-plain h3,
+.caps-drawn h3 {
+  font-size: 1.2rem;
+  margin: 12px 0 10px;
+}
+.caps-steps {
+  margin: 0 0 12px;
+  padding-inline-start: 1.3em;
+  color: #cfcfcf;
+}
+.caps-steps li {
+  margin-bottom: 6px;
+}
+.caps-drawn {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 64px;
+}
+.caps-drawn > li {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 48px;
   align-items: center;
-  margin-bottom: 72px;
 }
-.show-capsules h3 {
-  font-size: 1.5rem;
-  margin-bottom: 12px;
+.caps-drawn > li:nth-child(even) .app-screen {
+  order: 2;
 }
-.show-capsules p {
+.caps-drawn .app-screen {
+  min-height: 330px;
+}
+.caps-prose {
   color: #cfcfcf;
 }
-.show-capsules h4 {
-  margin: 26px 0 14px;
-  font-size: 1rem;
+.caps-rec-title {
+  margin-top: 40px;
+}
+.caps-recs {
+  margin: 0 0 28px;
+  padding-inline-start: 1.3em;
+  color: #cfcfcf;
+}
+.caps-recs li {
+  margin-bottom: 8px;
+}
+.caps-warning {
+  margin-bottom: 40px;
+}
+.caps-end {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  align-items: flex-start;
+}
+.app-topup-caps {
+  display: grid;
+  gap: 8px;
+  margin: 6px 0 0;
+}
+.app-topup-caps .app-check {
+  margin-inline-start: auto;
+}
+@media (max-width: 900px) {
+  .caps-home,
+  .caps-page-intro,
+  .caps-drawn > li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .caps-drawn > li:nth-child(even) .app-screen {
+    order: 0;
+  }
+  .caps-plain {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
 }
 .capsule-legend {
   list-style: none;
@@ -1559,6 +1762,34 @@ img {
   color: #cfcfcf;
   margin: 0 0 6px;
 }
+.show-grid > .show-wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.show-wide .app-screen {
+  margin-bottom: 0;
+}
+.show-grid > .show-strike .app-screen {
+  order: 2;
+}
+@media (max-width: 900px) {
+  .show-grid > .show-wide {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .show-grid > .show-strike .app-screen {
+    order: 0;
+  }
+}
+@media (max-width: 640px) {
+  .app-strike {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+}
 
 /* Smaller screens */
 @media (max-width: 1020px) {
@@ -1582,7 +1813,6 @@ img {
 
 @media (max-width: 900px) {
   .split,
-  .show-capsules,
   .show-grid {
     grid-template-columns: 1fr;
   }

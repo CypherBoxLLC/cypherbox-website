@@ -51,12 +51,11 @@ export function capsuleLook(sats: number): { band: CapsuleBand; filled: number }
   return { band, filled: Math.min(filled, 10) };
 }
 
-/** The six size bands, smallest first, for a legend. */
+/** The size bands for the legends, smallest first. Red (11 BTC and up) is left out: the site shows the five bands most people meet. */
 export const CAPSULE_LEGEND: { band: CapsuleBand; sample: number }[] = [
   { band: BANDS.white, sample: 55_000 },
   { band: BANDS.orange, sample: 640_000 },
   { band: BANDS.green, sample: 6_500_000 },
   { band: BANDS.pink, sample: 65_000_000 },
   { band: BANDS.blue, sample: 650_000_000 },
-  { band: BANDS.red, sample: 1_500_000_000 },
 ];

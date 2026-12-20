@@ -1,0 +1,59 @@
+---
+// One Lightning Account as the app's CircularView draws it: a 270° ring open at the bottom, with the balance inside
+// and the provider's wordmark in the gap. The pink arc is the balance against the threshold plus the reserve, the
+// amount at which the app suggests moving savings to a vault, and the white dot marks the threshold.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { shortSats } from '../../data/appui';
+import type { Lang } from '../../i18n';
+
+interface Props {
+  sats: number;
+  threshold: number;
+  reserve: number;
+  mark: ImageMetadata;
+  alt: string;
+  lang: Lang;
+}
+const { sats, threshold, reserve, mark, alt, lang } = Astro.props;
+
+const SIZE = 140;
+const SW = 7;
+const R = (SIZE - SW) / 2;
+const C = 2 * Math.PI * R;
+const ARC = 0.75 * C;
+const total = threshold + reserve;
+const a = ((-225 + (threshold / total) * 270) * Math.PI) / 180;
+const offset = (ARC * (1 - Math.min(sats, total) / total)).toFixed(2);
+const dot = { x: (SIZE / 2 + R * Math.cos(a)).toFixed(2), y: (SIZE / 2 + R * Math.sin(a)).toFixed(2) };
+// Each ring needs its own gradient id, since a page shows several.
+const gid = `ring-${Math.random().toString(36).slice(2, 9)}`;
+---
+<div class="app-ring">
+  <svg viewBox={`0 0 ${SIZE} ${SIZE}`} aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id={gid} x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#FF64DD" />
+        <stop offset="1" stop-color="#FFC1F1" />
+      </linearGradient>
+    </defs>
+    <g transform={`rotate(-225 ${SIZE / 2} ${SIZE / 2})`}>
+      <circle cx={SIZE / 2} cy={SIZE / 2} r={R} fill="none" stroke="#5F5F5F" stroke-width={SW} stroke-dasharray={`${ARC} ${C}`} stroke-linecap="round" />
+      <circle
+        class="app-ring-arc"
+        cx={SIZE / 2}
+        cy={SIZE / 2}
+        r={R}
+        fill="none"
+        stroke={`url(#${gid})`}
+        stroke-width={SW}
+        stroke-dasharray={`${ARC} ${C}`}
+        stroke-dashoffset={offset}
+        stroke-linecap="round"
+      />
+    </g>
+    <circle cx={dot.x} cy={dot.y} r={SW / 2.5} fill="#fff" />
+  </svg>
+  <span class="app-ring-value">{shortSats(sats, lang)}</span>
+  <Image src={mark} alt={alt} class="app-ring-mark" height={20} densities={[1, 2, 3]} format="png" />
+</div>

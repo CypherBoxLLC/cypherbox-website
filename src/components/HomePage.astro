@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
 import StoreButtons from './StoreButtons.astro';
 import VaultCards from './VaultCards.astro';
 import Showcase from './Showcase.astro';
+import CapsulesHome from './CapsulesHome.astro';
 import PostCard from './PostCard.astro';
 import FaqList from './FaqList.astro';
 import VideoEmbed from './VideoEmbed.astro';
@@ -49,6 +50,12 @@ const latest = [...(await getPosts(lang)), ...(lang === 'ar' ? await getPosts('e
         <p class="lead">{c.vaults.lead}</p>
       </div>
       <VaultCards vaults={c.vaults} lang={lang} />
+    </div>
+  </section>
+
+  <section class="section section-capsules" id="capsules">
+    <div class="container">
+      <CapsulesHome lang={lang} />
     </div>
   </section>
 

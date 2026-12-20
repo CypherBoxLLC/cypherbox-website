@@ -1,0 +1,122 @@
+---
+// The capsules page (/capsules/ and /ar/capsules/): what the colours mean, how to do each thing with capsules in the
+// app, then fees, privacy and recommendations, after the app's own Capsule Cheat Sheet. The words come from
+// src/data/capsules.ts and the drawings from src/components/app/.
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import StoreButtons from './StoreButtons.astro';
+import AppCapsule from './app/AppCapsule.astro';
+import CapsuleList from './app/CapsuleList.astro';
+import SplitSend from './app/SplitSend.astro';
+import Consolidate from './app/Consolidate.astro';
+import TopupSheet from './app/TopupSheet.astro';
+import { capsules, type CapsuleActionKey } from '../data/capsules';
+import { CAPSULE_LEGEND } from '../lib/capsules';
+import { localePath, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = capsules[lang];
+const other: Lang = lang === 'en' ? 'ar' : 'en';
+// The three with a drawing get a row each; the others share a row of three.
+const DRAWN: CapsuleActionKey[] = ['split', 'consolidate', 'topup'];
+const drawn = c.actions.filter((a) => DRAWN.includes(a.key));
+const plain = c.actions.filter((a) => !DRAWN.includes(a.key));
+---
+<Base lang={lang} title={c.page.metaTitle} description={c.page.description} altHref={localePath(other, '/capsules/')}>
+  <section class="section page-top">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">{c.eyebrow}</p>
+        <h1>{c.title}</h1>
+        <p class="lead">{c.page.lead}</p>
+      </div>
+      <div class="caps-page-intro">
+        <div>
+          <h2 class="h3">{c.legendTitle}</h2>
+          <ul class="caps-tiers">
+            {
+              CAPSULE_LEGEND.map((row, i) => (
+                <li>
+                  <AppCapsule sats={row.sample} />
+                  <div>
+                    <strong>{c.legend[i].range}</strong>
+                    <span>{c.legend[i].about}</span>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="muted small">{c.legendNote}</p>
+        </div>
+        <div class="app-screen" aria-hidden="true">
+          <CapsuleList lang={lang} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>{c.actionsTitle}</h2>
+        <p class="lead">{c.page.actionsLead}</p>
+      </div>
+      <ul class="caps-plain">
+        {
+          plain.map((a) => (
+            <li>
+              <Icon name={a.icon} size={26} class="feature-icon flip-rtl" />
+              <h3>{a.title}</h3>
+              <ol class="caps-steps">
+                {a.steps.map((s) => <li>{s}</li>)}
+              </ol>
+              {a.note && <p class="muted small">{a.note}</p>}
+            </li>
+          ))
+        }
+      </ul>
+      <ul class="caps-drawn">
+        {
+          drawn.map((a) => (
+            <li>
+              <div class="app-screen" aria-hidden="true">
+                {a.key === 'split' && <SplitSend lang={lang} />}
+                {a.key === 'consolidate' && <Consolidate lang={lang} />}
+                {a.key === 'topup' && <TopupSheet lang={lang} />}
+              </div>
+              <div>
+                <h3>{a.title}</h3>
+                <ol class="caps-steps">
+                  {a.steps.map((s) => <li>{s}</li>)}
+                </ol>
+                {a.note && <p class="muted small">{a.note}</p>}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>{c.page.feesTitle}</h2>
+      {c.page.fees.map((p) => <p class="caps-prose">{p}</p>)}
+      <h2 class="caps-rec-title">{c.page.recTitle}</h2>
+      <ul class="caps-recs">
+        {c.page.recs.map((r) => <li>{r}</li>)}
+      </ul>
+      <p class="warning-line caps-warning">
+        <Icon name="warning" size={20} />
+        <span>{c.page.warning}</span>
+      </p>
+      <div class="caps-end">
+        <StoreButtons lang={lang} github={false} />
+        <a class="link-back" href={localePath(lang, '/')}><Icon name="arrow" size={18} class="flip-ltr" /> {c.page.back}</a>
+      </div>
+    </div>
+  </section>
+</Base>

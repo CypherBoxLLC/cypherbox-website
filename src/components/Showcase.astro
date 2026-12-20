@@ -1,21 +1,18 @@
 ---
-// "Inside the app": capsules first, with a sample list and what the colours mean, then a panel for each thing you
-// can do with them and with the Lightning side. The drawings are in src/components/app/.
+// "Inside the app": swaps between Lightning and on-chain, and Strike, each a drawing of the app's screen with the
+// words beside it. Capsules have their own section above and their own page. The drawings are in src/components/app/.
 import type { HomeCopy } from '../data/home';
 import type { Lang } from '../i18n';
-import AppCapsule from './app/AppCapsule.astro';
-import CapsuleList from './app/CapsuleList.astro';
-import SplitSend from './app/SplitSend.astro';
-import Consolidate from './app/Consolidate.astro';
-import SwapSheet from './app/SwapSheet.astro';
-import FiatCard from './app/FiatCard.astro';
-import { CAPSULE_LEGEND } from '../lib/capsules';
+import WithdrawSheet from './app/WithdrawSheet.astro';
+import StrikePanel from './app/StrikePanel.astro';
 
 interface Props {
   showcase: HomeCopy['showcase'];
   lang: Lang;
 }
 const { showcase: s, lang } = Astro.props;
+// Each takes a whole row, with the drawing on one side and the words on the other, the sides alternating.
+const WIDE = ['onchain', 'strike'];
 ---
 <div class="section-head">
   <p class="eyebrow">{s.eyebrow}</p>
@@ -23,41 +20,19 @@ const { showcase: s, lang } = Astro.props;
   <p class="lead">{s.lead}</p>
 </div>
 
-<div class="show-capsules">
-  <div class="show-capsules-text">
-    <h3>{s.capsules.title}</h3>
-    <p>{s.capsules.text}</p>
-    <h4>{s.capsules.legendTitle}</h4>
-    <ul class="capsule-legend">
-      {
-        CAPSULE_LEGEND.map((row, i) => (
-          <li>
-            <AppCapsule sats={row.sample} />
-            <span>{s.capsules.legend[i]}</span>
-          </li>
-        ))
-      }
-    </ul>
-    <p class="muted small">{s.capsules.legendNote}</p>
-  </div>
-  <div class="app-screen" aria-hidden="true">
-    <CapsuleList lang={lang} />
-  </div>
-</div>
-
 <ul class="show-grid">
   {
     s.items.map((item) => (
-      <li class={`show-item show-${item.key}`}>
+      <li class:list={['show-item', `show-${item.key}`, WIDE.includes(item.key) && 'show-wide']}>
         <div class="app-screen" aria-hidden="true">
-          {item.key === 'split' && <SplitSend lang={lang} />}
-          {item.key === 'consolidate' && <Consolidate lang={lang} />}
-          {item.key === 'swap' && <SwapSheet lang={lang} />}
-          {item.key === 'strike' && <FiatCard lang={lang} />}
+          {item.key === 'onchain' && <WithdrawSheet lang={lang} />}
+          {item.key === 'strike' && <StrikePanel lang={lang} />}
         </div>
-        <h3>{item.title}</h3>
-        <p>{item.text}</p>
-        {item.note && <p class="muted small">{item.note}</p>}
+        <div class="show-text">
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+          {item.note && <p class="muted small">{item.note}</p>}
+        </div>
       </li>
     ))
   }
