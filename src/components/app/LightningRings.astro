@@ -1,0 +1,21 @@
+---
+// Home's two Lightning Accounts side by side, as the app's CircularView draws them: a ring for Strike and one for
+// CoinOS, with the swap button between. The sample thresholds are the app's defaults: Strike 1,000,000 sats plus a
+// 100,000 reserve, CoinOS 500,000 plus 100,000.
+import { Image } from 'astro:assets';
+import LightningRing from './LightningRing.astro';
+import type { Lang } from '../../i18n';
+import strikeMark from '../../assets/app/strike-wordmark.png';
+import coinosMark from '../../assets/app/coinos-wordmark.png';
+import swapIcon from '../../assets/app/swap.png';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+<div class="app-rings">
+  <LightningRing sats={685_000} threshold={1_000_000} reserve={100_000} mark={strikeMark} alt="Strike" lang={lang} />
+  <Image src={swapIcon} alt="" class="app-rings-swap" height={29} densities={[1, 2, 3]} format="png" />
+  <LightningRing sats={365_000} threshold={500_000} reserve={100_000} mark={coinosMark} alt="CoinOS" lang={lang} />
+</div>

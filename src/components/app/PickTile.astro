@@ -1,0 +1,44 @@
+---
+// One tile of the app's pickers (Withdraw and Top-up sheets, and BUY's "Deposit to"): a Lightning provider shown by
+// its wordmark, the Bark Vault by the boat and its name, or a vault by its shield and name. A chosen tile is
+// outlined in its own colour, as the app does it: pink for Strike and CoinOS, white for Bark, green for the Hot
+// Vault and blue for the Cold Vault.
+import { Image } from 'astro:assets';
+import Icon from '../Icon.astro';
+import { appUi } from '../../data/appui';
+import type { Lang } from '../../i18n';
+import strikeMark from '../../assets/app/strike-wordmark.png';
+import coinosMark from '../../assets/app/coinos-wordmark.png';
+import hotIcon from '../../assets/app/hot-tile.png';
+import coldIcon from '../../assets/app/cold-tile.png';
+
+interface Props {
+  kind: 'strike' | 'coinos' | 'bark' | 'hot' | 'cold';
+  on?: boolean;
+  lang: Lang;
+}
+const { kind, on = false, lang } = Astro.props;
+const u = appUi[lang];
+---
+<span class:list={['app-tile', `app-tile-${kind}`, on && 'on']}>
+  {kind === 'strike' && <Image src={strikeMark} alt="Strike" height={16} densities={[1, 2, 3]} format="png" />}
+  {kind === 'coinos' && <Image src={coinosMark} alt="CoinOS" height={16} densities={[1, 2, 3]} format="png" />}
+  {kind === 'bark' && (
+    <>
+      <Icon name="boat" size={16} />
+      {u.barkVault}
+    </>
+  )}
+  {kind === 'hot' && (
+    <>
+      <Image src={hotIcon} alt="" class="app-tile-shield" height={22} densities={[1, 2, 3]} format="png" />
+      {u.hotVault}
+    </>
+  )}
+  {kind === 'cold' && (
+    <>
+      <Image src={coldIcon} alt="" class="app-tile-shield" height={22} densities={[1, 2, 3]} format="png" />
+      {u.coldVault}
+    </>
+  )}
+</span>

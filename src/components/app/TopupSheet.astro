@@ -1,0 +1,44 @@
+---
+// Home's Top-up sheet, as the app lays it out (src/screens/HomeScreen/TopupList): a vault to top up from, a Lightning
+// Account to top up to, then the capsules to spend and the Top-up button.
+import PickTile from './PickTile.astro';
+import AppCapsule from './AppCapsule.astro';
+import Icon from '../Icon.astro';
+import { appUi, capsuleAmount } from '../../data/appui';
+import type { Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const u = appUi[lang];
+const rows = [
+  { sats: 248_800, on: true },
+  { sats: 42_000, on: true },
+];
+---
+<div class="app-sheet app-pick">
+  <p class="app-pick-title">{u.topupFrom}</p>
+  <div class="app-pick-tiles app-pick-two">
+    <PickTile kind="hot" lang={lang} on />
+    <PickTile kind="cold" lang={lang} />
+  </div>
+  <p class="app-pick-title">{u.topupTo}</p>
+  <div class="app-pick-tiles">
+    <PickTile kind="strike" lang={lang} on />
+    <PickTile kind="coinos" lang={lang} />
+    <PickTile kind="bark" lang={lang} />
+  </div>
+  <div class="app-topup-caps">
+    {
+      rows.map((r) => (
+        <div class="app-line">
+          <AppCapsule sats={r.sats} />
+          <span class="app-num">{capsuleAmount(r.sats, lang)}</span>
+          <i class:list={['app-check', r.on && 'on']}>{r.on && <Icon name="check" size={13} />}</i>
+        </div>
+      ))
+    }
+  </div>
+  <span class="app-btn app-btn-wide">{u.topUp}</span>
+</div>

@@ -3,12 +3,13 @@
 // التوقيع المعزول، وصائي، لاوصائي، عبارة الاسترداد، سات) and uses the digits 1 2 3.
 import type { Lang } from '../i18n';
 
-export type VaultKey = 'lightning' | 'bark' | 'hot' | 'cold';
+export type VaultKey = 'lightning' | 'bark' | 'hot' | 'cold' | 'signing';
+export type ShowcaseKey = 'onchain' | 'strike';
 
 export interface HomeCopy {
   title: string;
   description: string;
-  hero: { eyebrow: string; title: string; lead: string; note: string; imageAlt: string };
+  hero: { eyebrow: string; title: string; lead: string; note: string };
   vaults: {
     eyebrow: string;
     title: string;
@@ -18,6 +19,12 @@ export interface HomeCopy {
     cards: { key: VaultKey; level: string; name: string; custody: string; text: string }[];
   };
   features: { title: string; items: { icon: 'capsule' | 'node' | 'code'; title: string; text: string }[] };
+  showcase: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    items: { key: ShowcaseKey; title: string; text: string; note?: string }[];
+  };
   signing: { eyebrow: string; title: string; text: string; bullets: string[]; cta: string; imageAlt: string };
   video: { title: string; text: string; play: string; privacy: string };
   articles: { title: string; note: string };
@@ -35,11 +42,10 @@ export const home: Record<Lang, HomeCopy> = {
       title: 'Bitcoin self-custody, one step at a time',
       lead: 'Start with near zero-fee Lightning payments. When your balance grows, Cypher Box helps you move it into vaults where you hold the keys.',
       note: 'For iPhone and Android. MIT licensed.',
-      imageAlt: 'The Cypher Box app on a phone, showing Strike and CoinOS Lightning balances and a Hot Vault',
     },
     vaults: {
       eyebrow: 'How it works',
-      title: 'Four ways to hold Bitcoin, in one app',
+      title: 'Four ways to hold Bitcoin, plus an offline signer',
       lead: 'Each step trades a little convenience for more control. Set a withdrawal threshold, and Cypher Box tells you when your Lightning balance is big enough to move into a vault.',
       more: 'More control',
       less: 'Easier',
@@ -72,6 +78,13 @@ export const home: Record<Lang, HomeCopy> = {
           custody: 'Self-custodial, keys offline',
           text: "Long-term savings that only move with your signer's approval: an air-gapped hardware wallet, or a spare Android phone in Offline Seed-Signing mode.",
         },
+        {
+          key: 'signing',
+          level: 'Advanced',
+          name: 'Offline Seed-Signing',
+          custody: 'Offline, keeps no seed',
+          text: "Turn a spare Android phone into your Cold Vault's signer. It makes your seed from your own dice rolls, signs only while the phone is offline, and wipes the seed after each signature.",
+        },
       ],
     },
     features: {
@@ -91,6 +104,25 @@ export const home: Record<Lang, HomeCopy> = {
           icon: 'code',
           title: 'Free and open source',
           text: 'MIT licensed. Read the code, build the app yourself, and send us your improvements.',
+        },
+      ],
+    },
+    showcase: {
+      eyebrow: 'Inside the app',
+      title: 'See what each part does',
+      lead: "Drawn from the app's own screens, with sample amounts.",
+      items: [
+        {
+          key: 'onchain',
+          title: 'Swaps between Lightning and on-chain',
+          text: 'Move sats between your Lightning Accounts and your vaults on the Bitcoin network. Withdraw sends them from Strike, CoinOS or your Bark Vault to your Hot or Cold Vault, and Top-up sends capsules the other way. Using more than one provider spreads the risk: if one of them has trouble, only the part of your balance you keep there is affected.',
+          note: 'Strike and CoinOS are not available in every country.',
+        },
+        {
+          key: 'strike',
+          title: 'Strike: buy, sell and send to your Cold Vault',
+          text: 'If you have a Strike account, you can log in with your email, and Strike sends you a confirmation code (no password). Your Strike Lightning Account then shows on the Home screen, with its fiat balance next to your bitcoin. Pick an amount with + and −, then press BUY to buy bitcoin with your fiat balance, or SELL to turn bitcoin back into it. When you buy, you choose where the bitcoin goes: it can stay in Strike, or go on-chain straight to your Cold Vault.',
+          note: 'Strike is not available in every country.',
         },
       ],
     },
@@ -131,11 +163,10 @@ export const home: Record<Lang, HomeCopy> = {
       title: 'الحفظ الذاتي للبيتكوين، خطوة بخطوة',
       lead: 'ابدأ بمدفوعات البرق شبه المجانية. وعندما يكبر رصيدك، يساعدك Cypher Box على نقله إلى خزائن تملك أنت مفاتيحها.',
       note: 'على iPhone وAndroid. برخصة MIT.',
-      imageAlt: 'تطبيق Cypher Box على هاتف، يعرض رصيدي البرق في Strike وCoinOS والخزنة الساخنة',
     },
     vaults: {
       eyebrow: 'كيف يعمل',
-      title: 'أربع طرق لحفظ البيتكوين في تطبيق واحد',
+      title: 'أربع طرق لحفظ البيتكوين، وجهاز توقيع معزول',
       lead: 'كل خطوة تمنحك تحكمًا أكبر مقابل قليل من الراحة. حدّد حد السحب، وسينبّهك Cypher Box عندما يكبر رصيدك في حساب البرق بما يكفي لنقله إلى خزنة.',
       more: 'تحكم أكبر',
       less: 'أسهل',
@@ -168,6 +199,13 @@ export const home: Record<Lang, HomeCopy> = {
           custody: 'لاوصائي، والمفاتيح دون اتصال',
           text: 'مدخرات طويلة الأجل لا تتحرك إلا بموافقة جهاز التوقيع: محفظة عتادية معزولة عن الشبكة، أو هاتف Android احتياطي في وضع التوقيع المعزول.',
         },
+        {
+          key: 'signing',
+          level: 'متقدم',
+          name: 'التوقيع المعزول',
+          custody: 'دون اتصال، ولا يحفظ عبارة الاسترداد',
+          text: 'حوّل هاتف Android احتياطيًا إلى جهاز التوقيع لخزنتك الباردة. ينشئ عبارة الاسترداد من رميات النرد بنفسك، ولا يوقّع إلا والهاتف غير متصل، ثم يمسح عبارة الاسترداد بعد كل توقيع.',
+        },
       ],
     },
     features: {
@@ -187,6 +225,25 @@ export const home: Record<Lang, HomeCopy> = {
           icon: 'code',
           title: 'مجاني ومفتوح المصدر',
           text: 'برخصة MIT. اقرأ الشيفرة، وابنِ التطبيق بنفسك، وأرسل لنا تحسيناتك.',
+        },
+      ],
+    },
+    showcase: {
+      eyebrow: 'داخل التطبيق',
+      title: 'شاهد ما يفعله كل جزء',
+      lead: 'هذه الشاشات مرسومة كما يعرضها التطبيق، بمبالغ للتوضيح فقط.',
+      items: [
+        {
+          key: 'onchain',
+          title: 'المبادلة بين البرق وشبكة البيتكوين',
+          text: 'انقل السات بين حسابات البرق وخزائنك على شبكة البيتكوين. السحب يرسلها من Strike أو CoinOS أو خزنة Bark إلى خزنتك الساخنة أو الباردة، والشحن يرسل الكبسولات في الاتجاه المعاكس. وعندما تستخدم أكثر من مزوّد، تتوزّع المخاطر: إذا واجه أحدهم مشكلة، لا يتأثر إلا الجزء الذي تحتفظ به عنده.',
+          note: 'Strike وCoinOS غير متاحين في كل البلدان.',
+        },
+        {
+          key: 'strike',
+          title: 'الشراء والبيع مع Strike، والإرسال إلى خزنتك الباردة',
+          text: 'إذا كان لديك حساب في Strike، يمكنك تسجيل الدخول ببريدك الإلكتروني، ويرسل لك Strike رمز تأكيد (بلا كلمة مرور). بعدها يظهر حساب البرق في Strike على الشاشة الرئيسية، ورصيد الفيات بجانب البيتكوين. اختر المبلغ بزرّي + و−، ثم اضغط شراء لتشتري بيتكوين من رصيد الفيات، أو بيع لتحوّل البيتكوين إليه. وعندما تشتري، تختار أين يذهب البيتكوين: يبقى في Strike، أو يذهب مباشرة إلى خزنتك الباردة على شبكة البيتكوين.',
+          note: 'Strike غير متاح في كل البلدان.',
         },
       ],
     },

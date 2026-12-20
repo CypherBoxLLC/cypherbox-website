@@ -1,0 +1,39 @@
+---
+// "Inside the app": swaps between Lightning and on-chain, and Strike, each a drawing of the app's screen with the
+// words beside it. Capsules have their own section above and their own page. The drawings are in src/components/app/.
+import type { HomeCopy } from '../data/home';
+import type { Lang } from '../i18n';
+import WithdrawSheet from './app/WithdrawSheet.astro';
+import StrikePanel from './app/StrikePanel.astro';
+
+interface Props {
+  showcase: HomeCopy['showcase'];
+  lang: Lang;
+}
+const { showcase: s, lang } = Astro.props;
+// Each takes a whole row, with the drawing on one side and the words on the other, the sides alternating.
+const WIDE = ['onchain', 'strike'];
+---
+<div class="section-head">
+  <p class="eyebrow">{s.eyebrow}</p>
+  <h2>{s.title}</h2>
+  <p class="lead">{s.lead}</p>
+</div>
+
+<ul class="show-grid">
+  {
+    s.items.map((item) => (
+      <li class:list={['show-item', `show-${item.key}`, WIDE.includes(item.key) && 'show-wide']}>
+        <div class="app-screen" aria-hidden="true">
+          {item.key === 'onchain' && <WithdrawSheet lang={lang} />}
+          {item.key === 'strike' && <StrikePanel lang={lang} />}
+        </div>
+        <div class="show-text">
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+          {item.note && <p class="muted small">{item.note}</p>}
+        </div>
+      </li>
+    ))
+  }
+</ul>

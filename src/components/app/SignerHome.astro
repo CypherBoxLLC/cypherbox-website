@@ -1,0 +1,22 @@
+---
+// The home of a phone in Offline Seed-Signing mode, as the app draws it: the title, the green "Sign a Transaction"
+// card and the first of the list buttons under it.
+import Icon from '../Icon.astro';
+import { appUi } from '../../data/appui';
+import type { Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const u = appUi[lang];
+---
+<div class="app-signer">
+  <strong class="app-signer-title">{u.seedSigning}</strong>
+  <div class="app-signer-card">
+    <span class="app-signer-badge"><Icon name="sign" size={20} /></span>
+    <strong>{u.signTransaction}</strong>
+  </div>
+  <span class="app-signer-btn">{u.checkAddress}<Icon name="chevron" size={14} class="flip-rtl" /></span>
+  <span class="app-signer-btn">{u.multisigWallets}<Icon name="chevron" size={14} class="flip-rtl" /></span>
+</div>

@@ -1,0 +1,34 @@
+---
+// Home's Bark Vault card, as the app's Card draws it for Ark: black with a white outline, the Second wordmark, the
+// balance, and a row of up to ten capsules coloured by the days left before each expires (green three weeks or more,
+// white two, orange one, red under a week). Capsules being refreshed fade in and out, with the "+ Refreshing" line.
+import { Image } from 'astro:assets';
+import Icon from '../Icon.astro';
+import { appUi, shortSats, fill } from '../../data/appui';
+import type { Lang } from '../../i18n';
+import second from '../../assets/home/second.png';
+import watermark from '../../assets/app/bark-watermark.png';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const u = appUi[lang];
+// The most urgent first, as the card sorts them; empty slots keep the row's spacing.
+const slots: ('red' | 'orange' | 'white' | 'green' | 'empty')[] = ['red', 'red', 'orange', 'white', 'green', 'green', 'green', 'empty', 'empty', 'empty'];
+---
+<div class="app-bark">
+  <Image src={watermark} alt="" class="app-bark-watermark" height={84} />
+  <div class="app-bark-row">
+    <span class="app-bark-title"><Icon name="boat" size={18} />{u.barkVault}</span>
+    <Image src={second} alt="Second" class="app-bark-second" height={26} densities={[1, 2, 3]} format="png" />
+  </div>
+  <div class="app-bark-row app-bark-balance">
+    <strong>{shortSats(254_000, lang)}</strong>
+    <span class="app-bark-refresh app-pulse">{fill(u.refreshing, shortSats(21_000, lang))}</span>
+  </div>
+  <div class="app-bark-slots">
+    {slots.map((s, i) => <b class:list={[`slot-${s}`, s === 'red' && i < 2 && 'app-pulse']}></b>)}
+  </div>
+  <span class="app-bark-status"><i></i>{u.connected}</span>
+</div>

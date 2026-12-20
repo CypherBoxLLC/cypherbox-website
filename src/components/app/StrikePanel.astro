@@ -1,0 +1,33 @@
+---
+// Strike in the app, in three parts: the Strike Lightning Account ring from Home, the fiat card (StrikeView), and the
+// "Deposit to" picker on BUY's review screen (src/screens/ReviewPayment), here with the Cold Vault picked, so the
+// bought bitcoin leaves Strike on-chain straight to cold storage.
+import LightningRing from './LightningRing.astro';
+import FiatCard from './FiatCard.astro';
+import PickTile from './PickTile.astro';
+import { appUi } from '../../data/appui';
+import type { Lang } from '../../i18n';
+import strikeMark from '../../assets/app/strike-wordmark.png';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const u = appUi[lang];
+---
+<div class="app-strike">
+  <LightningRing sats={685_000} threshold={1_000_000} reserve={100_000} mark={strikeMark} alt="Strike" lang={lang} />
+  <FiatCard lang={lang} />
+  <div class="app-deposit">
+    <p class="app-deposit-label">{u.depositTo}</p>
+    <div class="app-pick-tiles">
+      <PickTile kind="strike" lang={lang} />
+      <PickTile kind="coinos" lang={lang} />
+      <PickTile kind="bark" lang={lang} />
+    </div>
+    <div class="app-pick-tiles app-pick-two">
+      <PickTile kind="hot" lang={lang} />
+      <PickTile kind="cold" lang={lang} on />
+    </div>
+  </div>
+</div>

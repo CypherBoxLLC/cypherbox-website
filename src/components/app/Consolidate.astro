@@ -1,0 +1,29 @@
+---
+// The send screen for a consolidation, as the app lays it out: the small capsules picked, their total, and the
+// single capsule they become.
+import AppCapsule from './AppCapsule.astro';
+import Icon from '../Icon.astro';
+import { appUi, capsuleAmount, fill } from '../../data/appui';
+import type { Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const u = appUi[lang];
+const picked = [42_000, 31_500, 18_500, 9_800];
+const fee = 610;
+const total = picked.reduce((a, b) => a + b, 0);
+---
+<div class="app-sheet">
+  <strong class="app-sheet-title">{u.batchCapsules}</strong>
+  <p class="app-label">{u.capsulesSelected}</p>
+  <div class="app-batch">
+    {picked.map((s) => <div class="app-line"><AppCapsule sats={s} /><span class="app-num">{capsuleAmount(s, lang)}</span></div>)}
+  </div>
+  <p class="app-label">{fill(u.total, capsuleAmount(total, lang))}</p>
+  <Icon name="down" size={22} class="app-arrow" />
+  <p class="app-label">{u.batchedSize}</p>
+  <div class="app-line"><AppCapsule sats={total - fee} /><strong class="app-num app-hot">{capsuleAmount(total - fee, lang)}</strong></div>
+  <p class="app-label">{u.networkFee} <strong class="app-num">~ {capsuleAmount(fee, lang)}</strong></p>
+</div>

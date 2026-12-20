@@ -1,0 +1,47 @@
+---
+// A vault's Capsules tab, as the app lays it out: columns Capsules, Size, Label and Select, the total of the ticked
+// capsules, and the four buttons that act on them (in the Cold Vault the last one reads Move to Hot Vault).
+import AppCapsule from './AppCapsule.astro';
+import Icon from '../Icon.astro';
+import { appUi, capsuleAmount } from '../../data/appui';
+import type { Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const u = appUi[lang];
+const l = u.sampleLabels;
+const rows = [
+  { sats: 2_150_000, label: l.savings, on: false },
+  { sats: 640_000, label: l.exchange, on: false },
+  { sats: 248_800, label: l.change, on: false },
+  { sats: 42_000, label: l.tips, on: true },
+  { sats: 18_500, label: l.tips, on: true },
+];
+const picked = rows.filter((r) => r.on).reduce((a, r) => a + r.sats, 0);
+---
+<div class="app-caps">
+  <div class="app-caps-row app-caps-head">
+    <span>{u.colCapsules}</span><span>{u.colSize}</span><span>{u.colLabel}</span><span>{u.colSelect}</span>
+  </div>
+  {
+    rows.map((r) => (
+      <div class="app-caps-row">
+        <span><AppCapsule sats={r.sats} /></span>
+        <span class="app-num">{capsuleAmount(r.sats, lang)}</span>
+        <span class="app-caps-label">{r.label}</span>
+        <span>
+          <i class:list={['app-check', r.on && 'on']}>{r.on && <Icon name="check" size={13} />}</i>
+        </span>
+      </div>
+    ))
+  }
+  <p class="app-caps-total">{u.selectedSize} <strong class="app-num">{capsuleAmount(picked, lang)}</strong></p>
+  <div class="app-caps-actions">
+    <span class="app-btn">{u.send}</span>
+    <span class="app-btn">{u.topUp}</span>
+    <span class="app-btn app-btn-on">{u.consolidate}</span>
+    <span class="app-btn">{u.moveToCold}</span>
+  </div>
+</div>

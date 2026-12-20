@@ -1,0 +1,36 @@
+---
+// Home's Hot Vault or Cold Vault card, as the app's SavingVault draws it: a grey-to-black card with a green (hot)
+// or blue (cold) outline, the shield faintly behind, "Bitcoin Network", the balance, and room for five capsules,
+// the largest first. Empty slots are plain outlined pills.
+import { Image } from 'astro:assets';
+import AppCapsule from './AppCapsule.astro';
+import { appUi } from '../../data/appui';
+import type { Lang } from '../../i18n';
+import fireShield from '../../assets/app/fireShield.png';
+import coldShield from '../../assets/app/coldShield.png';
+import bitcoin from '../../assets/app/bitcoin.png';
+
+interface Props {
+  lang: Lang;
+  kind: 'hot' | 'cold';
+}
+const { lang, kind } = Astro.props;
+const u = appUi[lang];
+const shield = kind === 'hot' ? fireShield : coldShield;
+// Sample capsules in sats, the largest first.
+const capsules = kind === 'hot' ? [640_000, 248_800, 42_000, 18_500] : [6_500_000, 2_150_000, 640_000];
+const balance = capsules.reduce((a, b) => a + b, 0);
+const btc = `${(balance / 100_000_000).toFixed(8).replace(/0+$/, '')} ${u.btc}`;
+---
+<div class:list={['app-vault', `app-vault-${kind}`]}>
+  <Image src={shield} alt="" class="app-vault-watermark" height={110} />
+  <div class="app-vault-head">
+    <span class="app-vault-title"><Image src={shield} alt="" height={22} densities={[1, 2, 3]} format="png" />{kind === 'hot' ? u.hotVault : u.coldVault}</span>
+    <span class="app-vault-network">{u.bitcoinNetwork}<Image src={bitcoin} alt="" height={26} densities={[1, 2, 3]} format="png" /></span>
+  </div>
+  <strong class="app-vault-balance">{btc}</strong>
+  <div class="app-vault-slots">
+    {capsules.map((s) => <AppCapsule sats={s} />)}
+    {Array.from({ length: 5 - capsules.length }, () => <span class="app-vault-empty"></span>)}
+  </div>
+</div>

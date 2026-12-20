@@ -1,0 +1,54 @@
+---
+// The capsules section on the Home page: what a capsule is and what its colours mean on one side, everything you can
+// do with capsules on the other, and a button to the full guide at /capsules/.
+import AppCapsule from './app/AppCapsule.astro';
+import Icon from './Icon.astro';
+import { capsules } from '../data/capsules';
+import { CAPSULE_LEGEND } from '../lib/capsules';
+import { localePath, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = capsules[lang];
+---
+<div class="caps-home">
+  <div class="caps-home-text">
+    <p class="eyebrow">{c.eyebrow}</p>
+    <h2>{c.title}</h2>
+    <p class="caps-home-lead">{c.text}</p>
+    <h3>{c.legendTitle}</h3>
+    <ul class="capsule-legend">
+      {
+        CAPSULE_LEGEND.map((row, i) => (
+          <li>
+            <AppCapsule sats={row.sample} />
+            <span>{c.legend[i].range}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="muted small">{c.legendNote}</p>
+  </div>
+  <div class="caps-home-actions">
+    <h3>{c.actionsTitle}</h3>
+    <ul class="caps-funcs">
+      {
+        c.actions.map((a) => (
+          <li>
+            <Icon name={a.icon} size={22} class="caps-func-icon flip-rtl" />
+            <div>
+              <strong>{a.title}</strong>
+              <span>{a.short}</span>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <a class="btn btn-primary" href={localePath(lang, '/capsules/')}>
+      {c.more}
+      <Icon name="arrow" size={18} class="flip-rtl" />
+    </a>
+  </div>
+</div>
