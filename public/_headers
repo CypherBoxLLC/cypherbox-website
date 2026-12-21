@@ -1,12 +1,22 @@
 # Security headers for every page (read by Cloudflare Workers static assets).
-# The policy only allows files from this site, plus the YouTube player after a visitor presses play.
+#
+# Content-Security-Policy: nothing loads unless it is listed. Scripts, styles, fonts and images come
+# only from this site, and the YouTube player only after a visitor presses play. Trusted Types stops
+# any script from turning text into HTML or code, so a bug in a script can't become an injection.
+# There are no forms, so form-action is 'none'.
+#
+# Strict-Transport-Security: browsers use HTTPS for two years, on every subdomain too. Every
+# subdomain already serves HTTPS only (notifications.cypherbox.io has its own certificate).
+#
+# Cross-Origin-Opener-Policy: a page this site opens, or that opens it, can't reach into its window.
 /*
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
-  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: accelerometer=(), bluetooth=(), browsing-topics=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), hid=(), interest-cohort=(), magnetometer=(), microphone=(), midi=(), payment=(), serial=(), usb=()
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable

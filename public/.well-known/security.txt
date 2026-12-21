@@ -1,0 +1,8 @@
+# How to report a security problem in Cypher Box or this website (RFC 9116).
+# Please report privately. We read reports in English and Arabic.
+Contact: https://github.com/CypherBoxLLC/Cypher-Box/security/advisories/new
+Contact: mailto:info@cypherbox.io
+Policy: https://github.com/CypherBoxLLC/Cypher-Box/blob/main/SECURITY.md
+Preferred-Languages: en, ar
+Canonical: https://cypherbox.io/.well-known/security.txt
+Expires: 2027-12-01T00:00:00.000Z
