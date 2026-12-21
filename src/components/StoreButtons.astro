@@ -1,7 +1,9 @@
 ---
 import { SITE } from '../data/site';
 import { ui, type Lang } from '../i18n';
+import { apkPage } from '../data/release';
 import BrandIcon from './BrandIcon.astro';
+import Icon from './Icon.astro';
 
 interface Props {
   lang: Lang;
@@ -23,6 +25,13 @@ const t = ui[lang];
     <span class="store-btn-text">
       <small>{t.googlePlaySmall}</small>
       <span class="store-btn-name" dir="ltr">Google Play</span>
+    </span>
+  </a>
+  <a class="store-btn store-btn-ghost" href={apkPage} rel="noopener">
+    <Icon name="download" size={26} />
+    <span class="store-btn-text">
+      <small>{t.apkSmall}</small>
+      <span class="store-btn-name" dir="ltr">Android APK</span>
     </span>
   </a>
   {

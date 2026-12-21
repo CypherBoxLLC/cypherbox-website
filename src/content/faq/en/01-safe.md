@@ -1,6 +1,13 @@
 ---
 question: "Is Cypher Box safe to use?"
 order: 1
+group: basics
+home: true
 ---
 
-Cypher Box software is open for auditing, and it's safe to the extent you know how to operate it. Your Lightning Account funds are not controlled by you but by a Layer 2 custodian service provider. The Hot Vault is self-custodial and you own its key, but you should never trust an internet-connected phone with large amounts. The Cold Vault is the safest storage method and doesn't require you to trust your phone: funds can't be sent anywhere without approval from your hardware wallet or your offline signing phone.
+Cypher Box is open source, so anyone can read and check its code. How safe your bitcoin is depends on where you keep it:
+
+- **Lightning Accounts (Strike and CoinOS):** the provider holds your bitcoin and its keys, so you are trusting that company. Keep only spending money there.
+- **Bark Vault:** you hold the keys, as long as you open the app often enough to refresh your capsules. Don't keep large amounts in it on a phone that may stay off for long.
+- **Hot Vault:** you hold the key, but it lives on a phone that is connected to the internet. Never trust an online phone with large amounts.
+- **Cold Vault:** the safest place for your savings. Nothing can leave it without approval from your hardware wallet or your offline signing phone, so you don't have to trust your phone.

@@ -6,6 +6,7 @@ import StoreButtons from './StoreButtons.astro';
 import VaultCards from './VaultCards.astro';
 import Showcase from './Showcase.astro';
 import CapsulesHome from './CapsulesHome.astro';
+import SecurityLayers from './SecurityLayers.astro';
 import PostCard from './PostCard.astro';
 import FaqList from './FaqList.astro';
 import VideoEmbed from './VideoEmbed.astro';
@@ -37,7 +38,9 @@ const latest = [...(await getPosts(lang)), ...(lang === 'ar' ? await getPosts('e
         <div id="download">
           <StoreButtons lang={lang} />
         </div>
-        <p class="muted small">{c.hero.note}</p>
+        <p class="muted small">
+          {c.hero.note} <a class="hero-verify" href={localePath(lang, '/verify/')}>{t.verifyLink}</a>.
+        </p>
       </div>
     </div>
   </section>
@@ -101,6 +104,12 @@ const latest = [...(await getPosts(lang)), ...(lang === 'ar' ? await getPosts('e
     </div>
   </section>
 
+  <section class="section" id="security">
+    <div class="container">
+      <SecurityLayers lang={lang} />
+    </div>
+  </section>
+
   <section class="section section-tight">
     <div class="container narrow center">
       <h2>{c.video.title}</h2>
@@ -131,7 +140,10 @@ const latest = [...(await getPosts(lang)), ...(lang === 'ar' ? await getPosts('e
         <h2>{c.faq.title}</h2>
         <p class="lead">{c.faq.lead}</p>
       </div>
-      <FaqList lang={lang} />
+      <FaqList lang={lang} home />
+      <p class="after-list">
+        <a class="link-arrow" href={localePath(lang, '/faq/')}>{c.faq.all} <Icon name="arrow" size={18} class="flip-rtl" /></a>
+      </p>
     </div>
   </section>
 

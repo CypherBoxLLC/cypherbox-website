@@ -1,0 +1,35 @@
+---
+// The Home page's security layers table (src/data/security.ts): each layer, with its coloured icon, and one line
+// about it.
+import Icon from './Icon.astro';
+import { LAYER_LOOK, security } from '../data/security';
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = security[lang];
+---
+<div class="section-head">
+  <p class="eyebrow">{c.eyebrow}</p>
+  <h2>{c.title}</h2>
+  <p class="lead">{c.lead}</p>
+</div>
+<table class="sec-table">
+  <tbody>
+    {
+      c.layers.map((l) => (
+        <tr>
+          <th scope="row">
+            <span class="sec-name">
+              <Icon name={LAYER_LOOK[l.key].icon} size={22} class={`sec-icon sec-tone-${LAYER_LOOK[l.key].tone}`} />
+              {l.href ? <a href={l.href}>{l.name}</a> : <span>{l.name}</span>}
+            </span>
+          </th>
+          <td>{l.line}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

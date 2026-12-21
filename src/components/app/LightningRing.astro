@@ -1,7 +1,8 @@
 ---
 // One Lightning Account as the app's CircularView draws it: a 270° ring open at the bottom, with the balance inside
 // and the provider's wordmark in the gap. The pink arc is the balance against the threshold plus the reserve, the
-// amount at which the app suggests moving savings to a vault, and the white dot marks the threshold.
+// amount at which the app suggests moving savings to a vault, and the white dot marks the threshold. data-arc lets
+// src/scripts/motion.ts grow the pink arc from empty each time the ring scrolls into view.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { shortSats } from '../../data/appui';
@@ -29,7 +30,7 @@ const dot = { x: (SIZE / 2 + R * Math.cos(a)).toFixed(2), y: (SIZE / 2 + R * Mat
 // Each ring needs its own gradient id, since a page shows several.
 const gid = `ring-${Math.random().toString(36).slice(2, 9)}`;
 ---
-<div class="app-ring">
+<div class="app-ring" data-arc={ARC.toFixed(2)}>
   <svg viewBox={`0 0 ${SIZE} ${SIZE}`} aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id={gid} x1="0" y1="0" x2="1" y2="0">

@@ -18,7 +18,7 @@ export interface HomeCopy {
     less: string;
     cards: { key: VaultKey; level: string; name: string; custody: string; text: string }[];
   };
-  features: { title: string; items: { icon: 'capsule' | 'node' | 'code'; title: string; text: string }[] };
+  features: { title: string; items: { icon: 'node' | 'code'; title: string; text: string }[] };
   showcase: {
     eyebrow: string;
     title: string;
@@ -88,13 +88,8 @@ export const home: Record<Lang, HomeCopy> = {
       ],
     },
     features: {
-      title: 'Made for people who want to understand their Bitcoin',
+      title: 'Made for people who want to control their Bitcoin',
       items: [
-        {
-          icon: 'capsule',
-          title: 'Every coin is a capsule you can see',
-          text: 'Each coin in your vaults is a capsule you can label, batch and move, so you can balance fees against privacy.',
-        },
         {
           icon: 'node',
           title: 'Use your own node',
@@ -196,26 +191,21 @@ export const home: Record<Lang, HomeCopy> = {
           key: 'cold',
           level: 'متقدم',
           name: 'الخزنة الباردة',
-          custody: 'لاوصائي، والمفاتيح دون اتصال',
+          custody: 'لاوصائي، والمفاتيح معزولة',
           text: 'مدخرات طويلة الأجل لا تتحرك إلا بموافقة جهاز التوقيع: محفظة عتادية معزولة عن الشبكة، أو هاتف Android احتياطي في وضع التوقيع المعزول.',
         },
         {
           key: 'signing',
           level: 'متقدم',
           name: 'التوقيع المعزول',
-          custody: 'دون اتصال، ولا يحفظ عبارة الاسترداد',
+          custody: 'معزول، ولا يحفظ عبارة الاسترداد',
           text: 'حوّل هاتف Android احتياطيًا إلى جهاز التوقيع لخزنتك الباردة. ينشئ عبارة الاسترداد من رميات النرد بنفسك، ولا يوقّع إلا والهاتف غير متصل، ثم يمسح عبارة الاسترداد بعد كل توقيع.',
         },
       ],
     },
     features: {
-      title: 'لمن يريد أن يفهم ما يملكه من بيتكوين',
+      title: 'لمن يريد أن يتحكم بما يملكه من بيتكوين',
       items: [
-        {
-          icon: 'capsule',
-          title: 'كل عملة كبسولة تراها أمامك',
-          text: 'كل عملة في خزائنك كبسولة يمكنك تسميتها وتجميعها ونقلها، لتوازن بين الرسوم والخصوصية.',
-        },
         {
           icon: 'node',
           title: 'استخدم عقدتك الخاصة',
