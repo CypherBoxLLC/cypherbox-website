@@ -1,0 +1,29 @@
+# Dependabot opens pull requests to update the site's npm packages and the
+# GitHub Actions used by the checks. Like any other change, each one needs the
+# checks to pass and an approving review before it can merge into main.
+#
+# cooldown: a new release has to be at least 7 days old before Dependabot
+# proposes it, so a hijacked or broken release has time to be caught and
+# pulled first. Security fixes for known advisories are not held back.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ['*']

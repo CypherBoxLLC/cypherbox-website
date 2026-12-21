@@ -5,6 +5,9 @@
 //    blocks all of them, so they would silently break in production.
 // 2. The site's own text has no em or en dashes and no Eastern Arabic
 //    digits (the house style uses commas, colons or full stops, and 1 2 3).
+// 3. dist/.well-known/security.txt exists and its Expires date has not
+//    passed. Within 60 days of it the check still passes but warns, so
+//    there is time to move the date on (at most a year ahead).
 //
 // Run `npm run build` first. Exits with 1 and lists every problem it finds.
 
@@ -82,6 +85,26 @@ for (const file of textFiles) {
       problems.push(`${relative(root, file)}:${lineOf(text, m.index)}: ${what}`);
     }
   }
+}
+
+// 3. security.txt.
+const securityTxt = join(dist, '.well-known', 'security.txt');
+try {
+  const text = await readFile(securityTxt, 'utf8');
+  const expires = text.match(/^Expires:\s*(\S+)\s*$/m);
+  const when = expires ? new Date(expires[1]) : null;
+  if (!when || Number.isNaN(when.getTime())) {
+    problems.push('dist/.well-known/security.txt: no valid Expires: line');
+  } else {
+    const days = Math.floor((when.getTime() - Date.now()) / 86400000);
+    if (days < 0) {
+      problems.push(`public/.well-known/security.txt: Expires passed on ${expires[1]}, move it on (at most a year ahead)`);
+    } else if (days < 60) {
+      console.warn(`Warning: public/.well-known/security.txt expires in ${days} days (${expires[1]}).`);
+    }
+  }
+} catch {
+  problems.push('dist/.well-known/security.txt is missing');
 }
 
 if (problems.length) {

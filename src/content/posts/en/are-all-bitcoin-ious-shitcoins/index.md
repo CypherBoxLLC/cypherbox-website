@@ -114,4 +114,4 @@ Over time, gold left the hands of the public and became the domain of giant bank
 
 So while it’s crucial to keep advancing self-custodial solutions, we shouldn’t be quick to trash custodians who actually offer reliable services. They’re not the enemy, they’re often the gateway that helps people dip their toes into Bitcoin before they’re ready to swim on their own, and we need more of them.
 
-*Author: Basem Alasi* [*@Bamskki*](https://x.com/bamskki) *is a systems engineer and Bitcoin educator. Founder of* [*Cypher Box*](https://cypherbox.io)*, an open-source Lightning wallet, and* [*B21 Arabic*](http://bitcoin21.io)*, a Bitcoin educational platform for Arabic-speaking communities.*
+*Author: Basem Alasi* [*@Bamskki*](https://x.com/bamskki) *is a systems engineer and Bitcoin educator. Founder of* [*Cypher Box*](https://cypherbox.io)*, an open-source Lightning wallet, and* [*B21 Arabic*](https://bitcoin21.io)*, a Bitcoin educational platform for Arabic-speaking communities.*
