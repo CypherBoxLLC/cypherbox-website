@@ -37,8 +37,10 @@ export interface AppUi {
   topupFrom: string;
   topupTo: string;
   sendTo: string;
+  /** Site notes on the Withdraw drawing, not app text: which network each row of tiles is on. */
+  lightningProviders: string;
+  bitcoinNetwork: string;
   depositTo: string;
-  next: string;
   fiatBalance: string;
   buy: string;
   sell: string;
@@ -80,8 +82,9 @@ export const appUi: Record<Lang, AppUi> = {
     topupFrom: 'TOP-UP FROM',
     topupTo: 'TOP-UP TO',
     sendTo: 'SEND TO',
+    lightningProviders: 'Lightning Network providers',
+    bitcoinNetwork: 'Bitcoin Network',
     depositTo: 'DEPOSIT TO',
-    next: 'Next',
     fiatBalance: 'Fiat Balance',
     buy: '₿UY',
     sell: 'SELL',
@@ -121,8 +124,9 @@ export const appUi: Record<Lang, AppUi> = {
     topupFrom: 'الشحن من',
     topupTo: 'الشحن إلى',
     sendTo: 'الإرسال إلى',
+    lightningProviders: 'مزوّدو شبكة البرق',
+    bitcoinNetwork: 'شبكة البيتكوين',
     depositTo: 'الإيداع إلى',
-    next: 'التالي',
     fiatBalance: 'رصيد الفيات',
     buy: 'شراء',
     sell: 'بيع',

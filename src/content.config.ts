@@ -27,6 +27,8 @@ const posts = defineCollection({
 });
 
 // One question per file: src/content/faq/<lang>/<order>-<name>.md
+// `group` puts the question under a heading on the FAQ page (the titles are in src/data/faq.ts), and
+// `home: true` also shows it in the short list on the Home page.
 const faq = defineCollection({
   loader: glob({
     pattern: '*/*.md',
@@ -36,6 +38,8 @@ const faq = defineCollection({
   schema: z.object({
     question: z.string(),
     order: z.number(),
+    group: z.enum(['basics', 'fees', 'lightning', 'bark', 'vaults', 'privacy']),
+    home: z.boolean().default(false),
   }),
 });
 

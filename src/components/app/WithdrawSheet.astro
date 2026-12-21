@@ -1,7 +1,8 @@
 ---
 // Home's Withdraw sheet, as the app lays it out (src/screens/HomeScreen/WithdrawList): a Lightning provider to
-// withdraw from (Strike, CoinOS or the Bark Vault), a vault on the Bitcoin network to send to, and Next. Top-up is
-// the same choice the other way round, from a vault's capsules to a provider.
+// withdraw from (Strike, CoinOS or the Bark Vault) and a vault on the Bitcoin network to send to. The sheet's Next
+// button is left out of the drawing. Top-up is the same choice the other way round, from a vault's capsules to a
+// provider. Under each row, a bracket line names its network: this note is the site's, not part of the app's screen.
 import PickTile from './PickTile.astro';
 import { appUi } from '../../data/appui';
 import type { Lang } from '../../i18n';
@@ -19,10 +20,11 @@ const u = appUi[lang];
     <PickTile kind="coinos" lang={lang} on />
     <PickTile kind="bark" lang={lang} />
   </div>
+  <p class="app-net"><span class="app-net-line"></span><span>{u.lightningProviders}</span><span class="app-net-line"></span></p>
   <p class="app-pick-title">{u.sendTo}</p>
   <div class="app-pick-tiles app-pick-two">
     <PickTile kind="hot" lang={lang} on />
     <PickTile kind="cold" lang={lang} />
   </div>
-  <span class="app-btn app-btn-wide">{u.next}</span>
+  <p class="app-net"><span class="app-net-line"></span><span>{u.bitcoinNetwork}</span><span class="app-net-line"></span></p>
 </div>

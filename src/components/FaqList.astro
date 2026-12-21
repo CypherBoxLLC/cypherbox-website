@@ -1,29 +1,43 @@
 ---
+// The FAQ questions as open-and-close rows. On the FAQ page they sit under the group headings from
+// src/data/faq.ts. With `home`, only the questions marked `home: true` show, in one list without headings.
 import { getCollection, render } from 'astro:content';
 import Icon from './Icon.astro';
+import { FAQ_GROUPS, faqGroupTitles } from '../data/faq';
 import type { Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
+  home?: boolean;
 }
-const { lang } = Astro.props;
-const entries = (await getCollection('faq', (e) => e.id.startsWith(`${lang}/`))).sort(
+const { lang, home = false } = Astro.props;
+const entries = (await getCollection('faq', (e) => e.id.startsWith(`${lang}/`) && (!home || e.data.home))).sort(
   (a, b) => a.data.order - b.data.order,
 );
 const items = await Promise.all(entries.map(async (e) => ({ e, Content: (await render(e)).Content })));
+const groups = home
+  ? [{ key: 'all', title: '', items }]
+  : FAQ_GROUPS.map((g) => ({ key: g, title: faqGroupTitles[lang][g], items: items.filter(({ e }) => e.data.group === g) })).filter(
+      (g) => g.items.length > 0,
+    );
 ---
-<div class="faq-list">
-  {
-    items.map(({ e, Content }) => (
-      <details class="faq-item" id={e.id.split('/')[1].replace(/^\d+-/, '')}>
-        <summary>
-          <span>{e.data.question}</span>
-          <Icon name="plus" size={20} class="faq-icon" />
-        </summary>
-        <div class="faq-answer prose">
-          <Content />
-        </div>
-      </details>
-    ))
-  }
-</div>
+{
+  groups.map((g) => (
+    <section class="faq-group" aria-label={g.title || undefined}>
+      {g.title && <h2 class="faq-group-title">{g.title}</h2>}
+      <div class="faq-list">
+        {g.items.map(({ e, Content }) => (
+          <details class="faq-item" id={e.id.split('/')[1].replace(/^\d+-/, '')}>
+            <summary>
+              <span>{e.data.question}</span>
+              <Icon name="plus" size={20} class="faq-icon" />
+            </summary>
+            <div class="faq-answer prose">
+              <Content />
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+  ))
+}

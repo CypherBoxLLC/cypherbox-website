@@ -1,0 +1,25 @@
+---
+// Renders one line of copy that may hold `code` and [links](href), so the page copy in src/data can stay plain
+// strings in both languages. Links that leave the site open with rel="noopener".
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+const parts = text.split(/(`[^`]+`|\[[^\]]+\]\([^)]+\))/).filter(Boolean);
+---
+{
+  parts.map((p) => {
+    if (p.startsWith('`')) return <code dir="ltr">{p.slice(1, -1)}</code>;
+    const link = p.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (link) {
+      return link[2].startsWith('http') ? (
+        <a href={link[2]} rel="noopener">
+          {link[1]}
+        </a>
+      ) : (
+        <a href={link[2]}>{link[1]}</a>
+      );
+    }
+    return p;
+  })
+}

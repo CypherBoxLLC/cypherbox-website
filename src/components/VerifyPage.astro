@@ -1,0 +1,96 @@
+---
+// The verify page (/verify/ and /ar/verify/): where to get the app, what each release publishes, and four checks on
+// the Android app (file, signature, signed source tag, reproducible build). The words come from src/data/verify.ts,
+// the release values from src/data/release.ts.
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import Inline from './Inline.astro';
+import { verify, VERIFY_COMMANDS } from '../data/verify';
+import { APK_RELEASE, KEYS, apkDownload, apkPage } from '../data/release';
+import { localePath, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = verify[lang];
+const other: Lang = lang === 'en' ? 'ar' : 'en';
+---
+<Base lang={lang} title={c.metaTitle} description={c.description} altHref={localePath(other, '/verify/')}>
+  <article class="section page-top section-last">
+    <div class="container narrow prose">
+      <p class="eyebrow">{c.eyebrow}</p>
+      <h1>{c.title}</h1>
+      <p class="lead">{c.lead}</p>
+
+      <h2>{c.get.title}</h2>
+      {c.get.lines.map((l) => <p><Inline text={l} /></p>)}
+
+      <div class="verify-apk">
+        <dl>
+          <div>
+            <dt>{c.get.apkLabel}</dt>
+            <dd><bdi>{c.get.apkName}</bdi></dd>
+          </div>
+          <div>
+            <dt>{c.get.fileLabel}</dt>
+            <dd><code dir="ltr">{APK_RELEASE.file}</code></dd>
+          </div>
+          <div>
+            <dt>SHA-256</dt>
+            <dd><code class="verify-hash" dir="ltr">{APK_RELEASE.sha256}</code></dd>
+          </div>
+        </dl>
+        <div class="verify-apk-actions">
+          <a class="btn btn-primary" href={apkDownload} rel="noopener">
+            <Icon name="download" size={18} />
+            {c.get.download}
+          </a>
+          <a class="btn btn-ghost" href={apkPage} rel="noopener">{c.get.releasePage}</a>
+        </div>
+      </div>
+      <p class="muted">{c.get.note}</p>
+
+      <h2>{c.publishes.title}</h2>
+      <p><Inline text={c.publishes.intro} /></p>
+      <ul>
+        {c.publishes.items.map((i) => <li><Inline text={i} /></li>)}
+      </ul>
+
+      {
+        c.steps.map((s) => (
+          <section class="verify-step">
+            <h2>{s.title}</h2>
+            {s.key === 'tag' && (
+              <>
+                <p>{c.gpgKey}</p>
+                <p><code class="verify-hash" dir="ltr">{KEYS.gpg}</code></p>
+                <p><Inline text={c.gpgGet} /></p>
+              </>
+            )}
+            {s.before.map((l) => <p><Inline text={l} /></p>)}
+            <pre dir="ltr"><code>{VERIFY_COMMANDS[s.key]}</code></pre>
+            {s.key === 'signature' && (
+              <>
+                <p>{c.apkKey}</p>
+                <p><code class="verify-hash" dir="ltr">{KEYS.apkSigner}</code></p>
+                <p>{c.playKey}</p>
+                <p><code class="verify-hash" dir="ltr">{KEYS.playSigner}</code></p>
+                <p><Inline text={c.playKeyAfter} /></p>
+              </>
+            )}
+            {s.after.map((l) => <p><Inline text={l} /></p>)}
+          </section>
+        ))
+      }
+
+      <h2>{c.iphone.title}</h2>
+      {c.iphone.lines.map((l) => <p><Inline text={l} /></p>)}
+
+      <h2>{c.more.title}</h2>
+      <ul>
+        {c.more.items.map((i) => <li><Inline text={i} /></li>)}
+      </ul>
+    </div>
+  </article>
+</Base>
