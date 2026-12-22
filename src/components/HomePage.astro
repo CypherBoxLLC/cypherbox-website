@@ -16,11 +16,9 @@ import Icon from './Icon.astro';
 import { home } from '../data/home';
 import { SITE } from '../data/site';
 import { ui, localePath, type Lang } from '../i18n';
-import { getPosts } from '../lib/posts';
+import { getPosts, postSlug } from '../lib/posts';
 import tutorialThumb from '../assets/home/tutorial-thumb.jpg';
 import signingCover from '../content/posts/en/offline-seed-signing-guide/images/seed-signing-cover.png';
-// the phones from that cover, without its title, for the new feature under the download buttons
-import signingPhones from '../assets/home/seed-signing-phones.png';
 
 interface Props {
   lang: Lang;
@@ -31,15 +29,25 @@ const t = ui[lang];
 const other: Lang = lang === 'en' ? 'ar' : 'en';
 // The Seed-Signing guide is in English; Arabic readers land on its Arabic video.
 const signingGuide = lang === 'ar' ? '/offline-seed-signing-guide/#video-ar' : '/offline-seed-signing-guide/';
-// Arabic readers see Arabic posts first, then English ones until more are translated.
-const latest = [...(await getPosts(lang)), ...(lang === 'ar' ? await getPosts('en') : [])].slice(0, 3);
+// The articles shown on Home, in this order. Seed-Signing has its own section at the top, so it isn't repeated here.
+// Arabic readers get an Arabic version when one exists, else the English one.
+const FEATURED = ['how-to-use-your-bark-vault', '9-bitcoin-hardware-wallets-we-recommend-using-with-cypher-box-app'];
+const pool = [...(await getPosts(lang)), ...(lang === 'ar' ? await getPosts('en') : [])];
+const featured = FEATURED.map((slug) => {
+  const post = pool.find((p) => postSlug(p) === slug);
+  if (!post) throw new Error(`Home lists the article "${slug}", but there is no such post.`);
+  return post;
+});
 ---
 <Base lang={lang} title={c.title} description={c.description} altHref={localePath(other, '/')}>
   <section class="hero">
     <div class="container hero-inner">
       <div class="hero-text">
         <p class="eyebrow">{c.hero.eyebrow}</p>
-        <h1>{c.hero.title}</h1>
+        <h1>
+          {/* the slogan, one sentence per line */}
+          {c.hero.title.split(/(?<=\.)\s+/).map((line) => <><span class="hero-line">{line}</span> </>)}
+        </h1>
         <div class="hero-media">
           <HeroVideo label={c.hero.promo} pauseLabel={c.hero.pause} playLabel={c.hero.play} />
           <div class="hero-get">
@@ -49,19 +57,27 @@ const latest = [...(await getPosts(lang)), ...(lang === 'ar' ? await getPosts('e
             <p class="muted small hero-note">
               {c.hero.note} <a class="hero-verify" href={localePath(lang, '/verify/')}>{t.verifyLink}</a>.
             </p>
-            <a class="hero-feature" href={signingGuide}>
-              <Image class="hero-feature-pic" src={signingPhones} alt="" widths={[200, 400]} sizes="170px" loading="eager" />
-              <span class="hero-feature-text">
-                <span class="hero-feature-tag">{c.hero.feature.tag}</span>
-                <strong>{c.hero.feature.title}</strong>
-                <span>{c.hero.feature.text}</span>
-                <span class="hero-feature-more">
-                  {c.signing.cta} <Icon name="arrow" size={16} class="flip-rtl" />
-                </span>
-              </span>
-            </a>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="seed-signing">
+    <div class="container split">
+      <a class="split-visual" href={signingGuide}>
+        <Image src={signingCover} alt={c.signing.imageAlt} widths={[600, 1200]} sizes="(max-width: 900px) 100vw, 560px" loading="lazy" />
+      </a>
+      <div class="split-text">
+        <p class="eyebrow eyebrow-cold"><span class="tag-new">{c.signing.tag}</span> {c.signing.eyebrow}</p>
+        <h2>{c.signing.title}</h2>
+        <p>{c.signing.text}</p>
+        <ul class="checks">
+          {c.signing.bullets.map((b) => <li><Icon name="check" size={20} /><span>{b}</span></li>)}
+        </ul>
+        <a class="btn btn-primary" href={signingGuide}>
+          {c.signing.cta} <Icon name="arrow" size={18} class="flip-rtl" />
+        </a>
       </div>
     </div>
   </section>
@@ -89,42 +105,6 @@ const latest = [...(await getPosts(lang)), ...(lang === 'ar' ? await getPosts('e
     </div>
   </section>
 
-  <section class="section section-tight">
-    <div class="container">
-      <h2 class="h3 center">{c.features.title}</h2>
-      <ul class="feature-grid">
-        {
-          c.features.items.map((f) => (
-            <li>
-              <Icon name={f.icon} size={26} class="feature-icon" />
-              <h3>{f.title}</h3>
-              <p>{f.text}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" id="seed-signing">
-    <div class="container split">
-      <a class="split-visual" href={signingGuide}>
-        <Image src={signingCover} alt={c.signing.imageAlt} widths={[600, 1200]} sizes="(max-width: 900px) 100vw, 560px" loading="lazy" />
-      </a>
-      <div class="split-text">
-        <p class="eyebrow eyebrow-cold">{c.signing.eyebrow}</p>
-        <h2>{c.signing.title}</h2>
-        <p>{c.signing.text}</p>
-        <ul class="checks">
-          {c.signing.bullets.map((b) => <li><Icon name="check" size={20} /><span>{b}</span></li>)}
-        </ul>
-        <a class="btn btn-primary" href={signingGuide}>
-          {c.signing.cta} <Icon name="arrow" size={18} class="flip-rtl" />
-        </a>
-      </div>
-    </div>
-  </section>
-
   <section class="section" id="security">
     <div class="container">
       <SecurityLayers lang={lang} />
@@ -149,8 +129,8 @@ const latest = [...(await getPosts(lang)), ...(lang === 'ar' ? await getPosts('e
         </div>
         <a class="link-arrow" href="/articles/">{t.allArticles} <Icon name="arrow" size={18} class="flip-rtl" /></a>
       </div>
-      <div class="post-grid">
-        {latest.map((post) => <PostCard post={post} lang={lang} />)}
+      <div class="post-grid post-grid-2">
+        {featured.map((post) => <PostCard post={post} lang={lang} />)}
       </div>
     </div>
   </section>
