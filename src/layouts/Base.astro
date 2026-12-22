@@ -60,6 +60,14 @@ const other: Lang = lang === 'en' ? 'ar' : 'en';
     <meta name="twitter:site" content="@Cypher_Box" />
   </head>
   <body class={`lang-${lang}`}>
+    <div class="site-fog" aria-hidden="true">
+      <span class="fog fog-1"></span>
+      <span class="fog fog-2"></span>
+      <span class="fog fog-3"></span>
+      <span class="fog fog-4"></span>
+      <span class="fog fog-5"></span>
+      <span class="fog fog-6"></span>
+    </div>
     <Header lang={lang} altHref={altHref} />
     <main id="main">
       <slot />

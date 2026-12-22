@@ -1,0 +1,113 @@
+---
+// The team, the security reviewers and the code contributors, near the end of the Home page.
+// Everything comes from src/data/team.ts.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import BrandIcon from './BrandIcon.astro';
+import Icon from './Icon.astro';
+import { members, reviewers, contributors, teamWords, contributorsPage, type Member, type ProfileLink } from '../data/team';
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const w = teamWords[lang];
+
+const label = (name: string, link: ProfileLink) => `${name} ${w.on[link.kind]}`;
+// The bio split around its link text, so that text can be drawn as a link.
+const bioParts = (m: Member) => {
+  const text = m.bio?.[lang] ?? '';
+  const at = m.bioLink ? text.indexOf(m.bioLink.text) : -1;
+  if (!m.bioLink || at < 0) return { before: text, link: undefined, after: '' };
+  return { before: text.slice(0, at), link: m.bioLink, after: text.slice(at + m.bioLink.text.length) };
+};
+---
+<div class="section-head">
+  <p class="eyebrow">{w.eyebrow}</p>
+  <h2>{w.title}</h2>
+</div>
+
+<ul class="team-grid">
+  {
+    members.map((m) => (
+      <li class="team-card">
+        {m.photo ? (
+          <Image class="person-photo person-photo-lg" src={m.photo as ImageMetadata} alt="" width={104} height={104} densities={[1, 2]} loading="lazy" />
+        ) : (
+          <span class="person-photo person-photo-lg person-blank"><Icon name="person" size={44} /></span>
+        )}
+        <h3>{m.name}</h3>
+        <p class="team-role">{m.role[lang]}</p>
+        {m.bio && (
+          <p class="team-bio">
+            {bioParts(m).before}
+            {bioParts(m).link && (
+              <a href={bioParts(m).link?.href} rel="noopener">
+                {bioParts(m).link?.text}
+              </a>
+            )}
+            {bioParts(m).after}
+          </p>
+        )}
+        {m.links.length > 0 && (
+          <p class="person-links">
+            {m.links.map((l) => (
+              <a href={l.href} rel="noopener" aria-label={label(m.name, l)} title={label(m.name, l)}>
+                <BrandIcon name={l.kind} size={17} />
+              </a>
+            ))}
+          </p>
+        )}
+      </li>
+    ))
+  }
+</ul>
+
+<h3 class="team-subhead">{w.reviewersTitle}</h3>
+<p class="muted team-subtext">{w.reviewersText}</p>
+<ul class="reviewer-grid">
+  {
+    reviewers.map((r) => (
+      <li class="reviewer">
+        {r.photo ? (
+          <Image class="person-photo" src={r.photo as ImageMetadata} alt="" width={56} height={56} densities={[1, 2]} loading="lazy" />
+        ) : (
+          <span class="person-photo person-blank"><Icon name="person" size={26} /></span>
+        )}
+        <div class="reviewer-text">
+          <p class="reviewer-name">{r.name}</p>
+          {r.note && <p class="muted small">{r.note[lang]}</p>}
+          {r.links.length > 0 && (
+            <p class="person-links person-links-sm">
+              {r.links.map((l) => (
+                <a href={l.href} rel="noopener" aria-label={label(r.name, l)} title={label(r.name, l)}>
+                  <BrandIcon name={l.kind} size={14} />
+                </a>
+              ))}
+            </p>
+          )}
+        </div>
+      </li>
+    ))
+  }
+</ul>
+
+<h3 class="team-subhead">{w.contributorsTitle}</h3>
+<p class="muted team-subtext">{w.contributorsText}</p>
+<ul class="contributor-list">
+  {
+    contributors.map((c) => (
+      <li>
+        <a class="contributor" href={`https://github.com/${c.login}`} rel="noopener">
+          <Image class="person-photo person-photo-sm" src={c.photo} alt="" width={32} height={32} densities={[1, 2]} loading="lazy" />
+          <span>{c.name}</span>
+          <bdi class="muted">@{c.login}</bdi>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+<p class="after-list">
+  <a class="link-arrow" href={contributorsPage} rel="noopener">{w.contributorsAll} <Icon name="arrow" size={18} class="flip-rtl" /></a>
+</p>

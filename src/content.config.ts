@@ -21,6 +21,21 @@ const posts = defineCollection({
       cover: image().optional(),
       coverAlt: z.string().optional(),
       tags: z.array(z.string()).default([]),
+      // Videos shown at the top of the post in place of the cover, one per language, served from public/media.
+      // The first one shows first; buttons above the player switch between them, and a link to the post ending in
+      // #video-<lang> opens that language's video.
+      videos: z
+        .array(
+          z.object({
+            src: z.string(),
+            poster: image(),
+            lang: z.enum(['en', 'ar']),
+            label: z.string(),
+            title: z.string(),
+            note: z.string().optional(),
+          }),
+        )
+        .default([]),
       // Drafts show only on the local preview, never on the live site.
       draft: z.boolean().default(false),
     }),

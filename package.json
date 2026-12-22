@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/media-sizes.mjs",
     "preview": "astro preview",
     "serve": "node scripts/serve-dist.mjs",
     "check": "node scripts/check-site.mjs"

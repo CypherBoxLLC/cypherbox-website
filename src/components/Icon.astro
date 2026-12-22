@@ -3,6 +3,8 @@
 export type IconName =
   | 'arrow'
   | 'play'
+  | 'pause'
+  | 'person'
   | 'check'
   | 'capsule'
   | 'node'
@@ -49,6 +51,8 @@ const { name, size = 20, class: className } = Astro.props;
 >
   {name === 'arrow' && <path d="M5 12h14M13 6l6 6-6 6" />}
   {name === 'play' && <path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none" />}
+  {name === 'pause' && <path d="M8 5.5v13M16 5.5v13" stroke-width="3.2" />}
+  {name === 'person' && <path d="M15.5 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0zM5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5" />}
   {name === 'check' && <path d="M5 12.5l4.5 4.5L19 7.5" />}
   {name === 'capsule' && (
     <>

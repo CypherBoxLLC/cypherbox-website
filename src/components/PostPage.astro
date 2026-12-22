@@ -3,6 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PostCard from './PostCard.astro';
+import PostVideo from './PostVideo.astro';
 import Icon from './Icon.astro';
 import { ui, formatDate, type Lang } from '../i18n';
 import { getPosts, postSlug } from '../lib/posts';
@@ -39,8 +40,9 @@ const { date, updated } = post.data;
         {updated && <> · {t.updated} <time datetime={updated.toISOString()}>{formatDate(updated, lang)}</time></>}
       </p>
     </header>
+    {post.data.videos.length > 0 && <PostVideo videos={post.data.videos} groupLabel={t.videoLanguage} />}
     {
-      post.data.cover && (
+      post.data.videos.length === 0 && post.data.cover && (
         <div class="container post-cover">
           <Image src={post.data.cover} alt={post.data.coverAlt ?? ''} widths={[800, 1600]} sizes="(max-width: 1000px) 100vw, 960px" loading="eager" />
         </div>
