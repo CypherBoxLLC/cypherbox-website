@@ -17,7 +17,6 @@ export interface HomeCopy {
     pause: string;
     play: string;
     // the new feature under the download buttons, linking to its guide
-    feature: { tag: string; title: string; text: string };
   };
   vaults: {
     eyebrow: string;
@@ -27,14 +26,13 @@ export interface HomeCopy {
     less: string;
     cards: { key: VaultKey; level: string; name: string; custody: string; text: string }[];
   };
-  features: { title: string; items: { icon: 'node' | 'code'; title: string; text: string }[] };
   showcase: {
     eyebrow: string;
     title: string;
     lead: string;
     items: { key: ShowcaseKey; title: string; text: string; note?: string }[];
   };
-  signing: { eyebrow: string; title: string; text: string; bullets: string[]; cta: string; imageAlt: string };
+  signing: { tag: string; eyebrow: string; title: string; text: string; bullets: string[]; cta: string; imageAlt: string };
   video: { title: string; text: string; play: string; privacy: string };
   articles: { title: string; note: string };
   faq: { title: string; lead: string; all: string };
@@ -47,13 +45,12 @@ export const home: Record<Lang, HomeCopy> = {
     description:
       'A free and open-source Bitcoin wallet that starts you on near zero-fee Lightning payments and moves your savings into vaults you hold the keys to.',
     hero: {
-      eyebrow: 'Free and open-source Bitcoin wallet',
-      title: 'Bitcoin self-custody, one step at a time',
+      eyebrow: 'Free and open-source Bitcoin app',
+      title: 'One dashboard. Many independent wallets. No single point of failure.',
       note: 'For iPhone and Android. MIT licensed.',
       promo: 'A short silent clip of the Cypher Box app',
       pause: 'Pause the clip',
       play: 'Play the clip',
-      feature: { tag: 'New', title: 'Offline Seed-Signing', text: 'Turn a spare Android phone into a cold signer' },
     },
     vaults: {
       eyebrow: 'How it works',
@@ -99,21 +96,6 @@ export const home: Record<Lang, HomeCopy> = {
         },
       ],
     },
-    features: {
-      title: 'Made for people who want to control their Bitcoin',
-      items: [
-        {
-          icon: 'node',
-          title: 'Use your own node',
-          text: 'Connect your vaults to your own Electrum server, so no one else learns your addresses and balance.',
-        },
-        {
-          icon: 'code',
-          title: 'Free and open source',
-          text: 'MIT licensed. Read the code, build the app yourself, and send us your improvements.',
-        },
-      ],
-    },
     showcase: {
       eyebrow: 'Inside the app',
       title: 'See what each part does',
@@ -134,8 +116,9 @@ export const home: Record<Lang, HomeCopy> = {
       ],
     },
     signing: {
+      tag: 'New',
       eyebrow: 'Offline Seed-Signing',
-      title: 'Turn a spare Android phone into a cold signer',
+      title: "Don't trust commercial hardware wallets? Turn a spare Android phone into a cold storage signer",
       text: 'Make your seed from your own dice rolls, keep nothing secret on the phone, and check each step in EntropyLab, a free tool that shares no code with Cypher Box.',
       bullets: [
         'A seed from your own dice',
@@ -166,13 +149,12 @@ export const home: Record<Lang, HomeCopy> = {
     description:
       'محفظة بيتكوين مجانية ومفتوحة المصدر، تبدأ معك بمدفوعات البرق شبه المجانية، ثم تنقل مدخراتك إلى خزائن تملك أنت مفاتيحها.',
     hero: {
-      eyebrow: 'محفظة بيتكوين مجانية ومفتوحة المصدر',
-      title: 'الحفظ الذاتي للبيتكوين، خطوة بخطوة',
+      eyebrow: 'تطبيق بيتكوين مجاني ومفتوح المصدر',
+      title: 'لوحة تحكم واحدة. محافظ مستقلة متعددة. بدون نقطة فشل أحادية.',
       note: 'على iPhone وAndroid. برخصة MIT.',
       promo: 'مقطع قصير صامت عن تطبيق Cypher Box',
       pause: 'أوقف المقطع',
       play: 'شغّل المقطع',
-      feature: { tag: 'جديد', title: 'التوقيع المعزول', text: 'حوّل هاتف Android احتياطيًا إلى جهاز توقيع بارد' },
     },
     vaults: {
       eyebrow: 'كيف يعمل',
@@ -218,21 +200,6 @@ export const home: Record<Lang, HomeCopy> = {
         },
       ],
     },
-    features: {
-      title: 'لمن يريد أن يتحكم بما يملكه من بيتكوين',
-      items: [
-        {
-          icon: 'node',
-          title: 'استخدم عقدتك الخاصة',
-          text: 'اربط خزائنك بخادم Electrum الخاص بك، حتى لا يعرف أحد غيرك عناوينك ورصيدك.',
-        },
-        {
-          icon: 'code',
-          title: 'مجاني ومفتوح المصدر',
-          text: 'برخصة MIT. اقرأ الشيفرة، وابنِ التطبيق بنفسك، وأرسل لنا تحسيناتك.',
-        },
-      ],
-    },
     showcase: {
       eyebrow: 'داخل التطبيق',
       title: 'شاهد ما يفعله كل جزء',
@@ -253,8 +220,9 @@ export const home: Record<Lang, HomeCopy> = {
       ],
     },
     signing: {
+      tag: 'جديد',
       eyebrow: 'التوقيع المعزول',
-      title: 'حوّل هاتف Android احتياطيًا إلى جهاز توقيع بارد',
+      title: 'لا تثق بأجهزة المحافظ الباردة التجارية؟ حوّل هاتف Android احتياطيًا إلى جهاز توقيع للتخزين البارد',
       text: 'أنشئ عبارة الاسترداد من رميات النرد بنفسك، ولا تُبقِ أي سرّ على الهاتف، وتحقّق من كل خطوة في EntropyLab، وهي أداة مجانية لا تشارك Cypher Box أي شيفرة.',
       bullets: [
         'عبارة استرداد من رميات النرد بنفسك',
