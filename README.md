@@ -78,6 +78,7 @@ The site runs on Cloudflare Workers as static files. Cloudflare's Workers Builds
 - `wrangler` is pinned to an exact version in `package.json`, so every deploy uses the same tool.
 - Every pull request gets its own preview address on workers.dev, so a change can be checked before it goes live. Search engines are told not to list workers.dev addresses (`public/_headers`).
 - Merging into `main` publishes the site.
+- Videos in `public/media/` go through one small Worker, `worker/media.js`, which answers byte-range requests: Cloudflare's static assets always send a whole file, and Safari on iPhone and iPad won't play a video without ranges. It runs only for `/media/*`, and reads the file sizes from `worker/media-sizes.json`, which `npm run build` writes. Keep each video under Cloudflare's 25 MiB limit for one file.
 
 `main` only changes through pull requests. Each one needs an approving review from a code owner (`.github/CODEOWNERS`) and three passing checks from `.github/workflows/pr-checks.yml`: `build` (the site builds and `npm run check` passes), `dependency-review` (no new dependency with a known serious vulnerability) and `gitleaks` (no secrets in the new commits).
 

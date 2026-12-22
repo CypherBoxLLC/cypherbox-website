@@ -1,6 +1,6 @@
 # Security headers for every page (read by Cloudflare Workers static assets).
 #
-# Content-Security-Policy: nothing loads unless it is listed. Scripts, styles, fonts and images come
+# Content-Security-Policy: nothing loads unless it is listed. Scripts, styles, fonts, images and video come
 # only from this site, and the YouTube player only after a visitor presses play. Trusted Types stops
 # any script from turning text into HTML or code, so a bug in a script can't become an injection.
 # There are no forms, so form-action is 'none'.
@@ -10,7 +10,7 @@
 #
 # Cross-Origin-Opener-Policy: a page this site opens, or that opens it, can't reach into its window.
 /*
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=63072000; includeSubDomains
   Cross-Origin-Opener-Policy: same-origin
   X-Content-Type-Options: nosniff

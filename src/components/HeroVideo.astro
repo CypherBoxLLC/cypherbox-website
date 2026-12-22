@@ -1,0 +1,75 @@
+---
+// The short silent app clip under the Home page title, the same clip the old site showed at the top.
+// It loops while it is on screen and stops when it scrolls away. Visitors who ask for less motion see the still
+// frame until they press play, and everyone gets a button to pause it.
+import { getImage } from 'astro:assets';
+import Icon from './Icon.astro';
+import poster from '../assets/home/promo-poster.jpg';
+
+interface Props {
+  label: string;
+  pauseLabel: string;
+  playLabel: string;
+}
+const { label, pauseLabel, playLabel } = Astro.props;
+const still = await getImage({ src: poster, width: 1280, format: 'webp' });
+---
+<div class="hero-video">
+  <video muted loop playsinline preload="none" poster={still.src} width="1280" height="768" aria-label={label}>
+    <source src="/media/cypher-box-promo.mp4" type="video/mp4" />
+  </video>
+  <button type="button" class="hero-video-toggle" data-pause={pauseLabel} data-play={playLabel} aria-label={playLabel} hidden>
+    <Icon name="pause" size={18} class="icon-pause" />
+    <Icon name="play" size={18} class="icon-play" />
+  </button>
+</div>
+
+<script>
+  const box = document.querySelector<HTMLElement>('.hero-video');
+  const video = box?.querySelector('video');
+  const toggle = box?.querySelector<HTMLButtonElement>('.hero-video-toggle');
+
+  if (box && video && toggle) {
+    // Paused by the visitor (or by asking for less motion) stays paused until they press play.
+    let held = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let onScreen = false;
+
+    const show = (playing: boolean) => {
+      box.classList.toggle('playing', playing);
+      toggle.setAttribute('aria-label', (playing ? toggle.dataset.pause : toggle.dataset.play) ?? '');
+    };
+    const play = () => {
+      // Some phones refuse to start video on their own (Low Power Mode, for one); the still frame and the play button stay.
+      video.play().then(
+        () => show(true),
+        () => show(false),
+      );
+    };
+    const sync = () => {
+      if (onScreen && !held) play();
+      else video.pause();
+    };
+
+    video.addEventListener('pause', () => show(false));
+    toggle.addEventListener('click', () => {
+      held = !video.paused;
+      if (held) video.pause();
+      else play();
+    });
+    toggle.hidden = false;
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(
+        (entries) => {
+          // A quick scroll away and back arrives as two entries at once; the last one is the current state.
+          onScreen = entries[entries.length - 1].isIntersecting;
+          sync();
+        },
+        { threshold: 0.25 },
+      ).observe(box);
+    } else {
+      onScreen = true;
+      sync();
+    }
+  }
+</script>

@@ -2,14 +2,22 @@
 //
 // The site is static: Cloudflare runs `npm run build`, then `npx wrangler deploy`
 // uploads dist/ and serves it as static assets, with public/_headers (security
-// headers) and public/_redirects (old WordPress addresses) applied. There is no
-// Worker script, so nothing runs on Cloudflare per request.
+// headers) and public/_redirects (old WordPress addresses) applied.
+//
+// One small Worker, worker/media.js, runs only for the videos in /media/: static
+// assets always send a whole file, and Safari on iPhone and iPad won't play a
+// video unless the server can send just the part it asks for. Every other
+// address is served as a plain static file, with no code running.
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "cypherbox-website",
   "compatibility_date": "2026-12-18",
+  "main": "./worker/media.js",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    // the videos go through worker/media.js, which answers byte-range requests
+    "run_worker_first": ["/media/*"],
     // dist/404.html, with a 404 status, for any address that does not exist.
     "not_found_handling": "404-page",
     // /page and /page/index.html both redirect to /page/, the address Astro builds.

@@ -3,3 +3,5 @@ dist/
 .astro/
 .DS_Store
 .wrangler/
+# written by `npm run build` (scripts/media-sizes.mjs)
+worker/media-sizes.json

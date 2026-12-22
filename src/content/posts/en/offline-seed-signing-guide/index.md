@@ -2,11 +2,23 @@
 title: "Offline Seed-Signing: Bitcoin cold storage on a spare Android phone"
 description: "Turn a spare Android phone into an offline Bitcoin signer with Cypher Box: a seed from your own dice, nothing secret kept on the phone, checked in EntropyLab."
 date: 2026-11-24
-updated: 2026-12-14
+updated: 2026-12-22
 kind: tutorial
 cover: "./images/seed-signing-cover.png"
 coverAlt: "Offline Seed-Signing, cold storage on a spare Android phone"
 tags: ["cold-storage","seed-signing","android"]
+videos:
+  - src: /media/seed-signing-tutorial-en.mp4
+    poster: ./images/video-poster-en.jpg
+    lang: en
+    label: English
+    title: "Offline Seed-Signing video tutorial"
+  - src: /media/seed-signing-tutorial-ar.mp4
+    poster: ./images/video-poster-ar.jpg
+    lang: ar
+    label: العربية
+    title: "شرح التوقيع المعزول بالفيديو"
+    note: "الكتابة على الشاشة بالعربية، والصوت بالإنجليزية."
 ---
 
 A hardware wallet asks you to trust what you can't see inside it. If its random number generator is weak, your seed can be guessed. If it's tampered with before it reaches you, a hidden radio can send your recovery words out while the device still looks genuine.

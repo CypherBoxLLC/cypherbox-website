@@ -9,7 +9,16 @@ export type ShowcaseKey = 'onchain' | 'strike';
 export interface HomeCopy {
   title: string;
   description: string;
-  hero: { eyebrow: string; title: string; lead: string; note: string };
+  hero: {
+    eyebrow: string;
+    title: string;
+    note: string;
+    promo: string;
+    pause: string;
+    play: string;
+    // the new feature under the download buttons, linking to its guide
+    feature: { tag: string; title: string; text: string };
+  };
   vaults: {
     eyebrow: string;
     title: string;
@@ -40,8 +49,11 @@ export const home: Record<Lang, HomeCopy> = {
     hero: {
       eyebrow: 'Free and open-source Bitcoin wallet',
       title: 'Bitcoin self-custody, one step at a time',
-      lead: 'Start with near zero-fee Lightning payments. When your balance grows, Cypher Box helps you move it into vaults where you hold the keys.',
       note: 'For iPhone and Android. MIT licensed.',
+      promo: 'A short silent clip of the Cypher Box app',
+      pause: 'Pause the clip',
+      play: 'Play the clip',
+      feature: { tag: 'New', title: 'Offline Seed-Signing', text: 'Turn a spare Android phone into a cold signer' },
     },
     vaults: {
       eyebrow: 'How it works',
@@ -156,8 +168,11 @@ export const home: Record<Lang, HomeCopy> = {
     hero: {
       eyebrow: 'محفظة بيتكوين مجانية ومفتوحة المصدر',
       title: 'الحفظ الذاتي للبيتكوين، خطوة بخطوة',
-      lead: 'ابدأ بمدفوعات البرق شبه المجانية. وعندما يكبر رصيدك، يساعدك Cypher Box على نقله إلى خزائن تملك أنت مفاتيحها.',
       note: 'على iPhone وAndroid. برخصة MIT.',
+      promo: 'مقطع قصير صامت عن تطبيق Cypher Box',
+      pause: 'أوقف المقطع',
+      play: 'شغّل المقطع',
+      feature: { tag: 'جديد', title: 'التوقيع المعزول', text: 'حوّل هاتف Android احتياطيًا إلى جهاز توقيع بارد' },
     },
     vaults: {
       eyebrow: 'كيف يعمل',

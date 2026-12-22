@@ -1,0 +1,60 @@
+---
+// The videos at the top of a post, in place of its cover: one player per language, served from public/media.
+// Nothing loads until the visitor presses play. With more than one, buttons above the player switch between them,
+// and a link ending in #video-<lang> opens that language's video. Without scripts, the videos simply stack.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  videos: { src: string; poster: ImageMetadata; lang: 'en' | 'ar'; label: string; title: string; note?: string }[];
+  groupLabel: string;
+}
+const { videos, groupLabel } = Astro.props;
+const posters = await Promise.all(videos.map((v) => getImage({ src: v.poster, width: 1920, format: 'webp' })));
+---
+<div class="container post-video" data-post-video>
+  {
+    videos.length > 1 && (
+      <div class="post-video-langs" role="group" aria-label={groupLabel} hidden>
+        {videos.map((v, i) => (
+          <button type="button" lang={v.lang} data-show={`video-${v.lang}`} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {v.label}
+          </button>
+        ))}
+      </div>
+    )
+  }
+  {
+    videos.map((v, i) => (
+      <div class="post-video-item" id={`video-${v.lang}`}>
+        <video controls preload="none" playsinline poster={posters[i].src} width="1920" height="1080" lang={v.lang} aria-label={v.title}>
+          <source src={v.src} type="video/mp4" />
+        </video>
+        {v.note && (
+          <p class="muted small" lang={v.lang} dir={v.lang === 'ar' ? 'rtl' : 'ltr'}>
+            {v.note}
+          </p>
+        )}
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('[data-post-video]')) {
+    const buttons = [...box.querySelectorAll<HTMLButtonElement>('button[data-show]')];
+    const items = [...box.querySelectorAll<HTMLElement>('.post-video-item')];
+    if (buttons.length < 2) continue;
+    const show = (id: string) => {
+      for (const item of items) {
+        const on = item.id === id;
+        if (!on) item.querySelector('video')?.pause();
+        item.hidden = !on;
+      }
+      for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.show === id));
+    };
+    for (const b of buttons) b.addEventListener('click', () => show(b.dataset.show ?? items[0].id));
+    box.querySelector<HTMLElement>('.post-video-langs')!.hidden = false;
+    show((items.find((item) => `#${item.id}` === location.hash) ?? items[0]).id);
+  }
+</script>
