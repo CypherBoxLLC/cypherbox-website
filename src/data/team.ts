@@ -15,6 +15,7 @@ import ahmedPhoto from '../assets/people/ahmed-ibrahim.jpg';
 import ghAhmeddh from '../assets/people/gh-ahmeddh.png';
 import ghAli from '../assets/people/gh-achapptoyou.jpg';
 import ghMrHodl from '../assets/people/gh-mrhodlx.jpg';
+import ghMarah from '../assets/people/gh-marah-alasi.jpg';
 
 export type LinkKind = 'x' | 'linkedin' | 'github';
 export interface ProfileLink {
@@ -78,8 +79,8 @@ export const members: Member[] = [
     photo: soolyPortrait,
     role: { en: 'Business advisor', ar: 'مستشار أعمال' },
     bio: {
-      en: 'Founder of NeoWealth, which helps high-net-worth individuals, family offices and companies in the Middle East and Africa use Bitcoin.',
-      ar: 'مؤسس شركة NeoWealth التي تساعد الأفراد ذوي الملاءة المالية العالية والمكاتب العائلية والشركات في الشرق الأوسط وأفريقيا على استخدام البيتكوين.',
+      en: 'Founder of NeoWealth, which helps high-net-worth individuals, family offices and companies in the MENA region use Bitcoin.',
+      ar: 'مؤسس شركة NeoWealth التي تساعد الأفراد ذوي الملاءة المالية العالية والمكاتب العائلية والشركات في منطقة الشرق الأوسط وشمال أفريقيا على استخدام البيتكوين.',
     },
     links: soolyLinks,
   },
@@ -92,6 +93,19 @@ export const members: Member[] = [
       ar: 'يخطط للمنتجات التقنية ويقدّم الاستشارات في الأمن الرقمي في ZeroBytes.',
     },
     links: ahmedLinks,
+  },
+  {
+    name: 'Marah Alasi',
+    photo: ghMarah,
+    role: { en: 'UI/UX designer', ar: 'مصممة واجهات وتجربة المستخدم' },
+    bio: {
+      en: 'Junior engineer and game artist.',
+      ar: 'مهندسة برمجيات مبتدئة وفنانة ألعاب.',
+    },
+    links: [
+      { kind: 'linkedin', href: 'https://www.linkedin.com/in/marah-alasi-0637351b0/' },
+      { kind: 'github', href: 'https://github.com/Marah-Alasi' },
+    ],
   },
 ];
 
