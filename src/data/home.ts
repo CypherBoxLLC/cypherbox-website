@@ -36,6 +36,7 @@ export interface HomeCopy {
   video: { title: string; text: string; play: string; privacy: string };
   articles: { title: string; note: string };
   faq: { title: string; lead: string; all: string };
+  support: { title: string; text: string; button: string };
   community: { warning: string; warningNote: string; title: string; text: string };
 }
 
@@ -136,6 +137,11 @@ export const home: Record<Lang, HomeCopy> = {
     },
     articles: { title: 'Guides and articles', note: '' },
     faq: { title: 'Frequently asked questions', lead: 'Recovery, fees, security and more.', all: 'All questions on one page' },
+    support: {
+      title: 'Support Cypher Box',
+      text: 'Cypher Box is free and open source. If it helps you, you can support its development with a Bitcoin donation on Geyser.',
+      button: 'Donate on Geyser',
+    },
     community: {
       warning: 'Never share your seed words or private keys with anyone.',
       warningNote: 'No one from Cypher Box will ever ask for them.',
@@ -240,6 +246,11 @@ export const home: Record<Lang, HomeCopy> = {
     },
     articles: { title: 'أدلة ومقالات', note: 'المقالات بالإنجليزية حاليًا.' },
     faq: { title: 'الأسئلة الشائعة', lead: 'الاسترداد والرسوم والأمان وغير ذلك.', all: 'كل الأسئلة في صفحة واحدة' },
+    support: {
+      title: 'ادعم Cypher Box',
+      text: 'Cypher Box مجاني ومفتوح المصدر. إن كان مفيدًا لك، يمكنك دعم تطويره بتبرع بالبيتكوين على Geyser.',
+      button: 'تبرّع عبر Geyser',
+    },
     community: {
       warning: 'لا تشارك كلمات عبارة الاسترداد أو مفاتيحك الخاصة مع أي أحد.',
       warningNote: 'لن يطلبها منك أحد من Cypher Box أبدًا.',

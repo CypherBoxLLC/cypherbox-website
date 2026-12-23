@@ -872,7 +872,7 @@ img {
 }
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
 }
 .team-card {
@@ -996,6 +996,7 @@ img {
   border-color: var(--line-strong);
 }
 @media (max-width: 1020px) {
+  .team-grid,
   .reviewer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

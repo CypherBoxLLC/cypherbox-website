@@ -11,6 +11,8 @@ export const SITE = {
   telegram: 'https://t.me/cypher_box',
   x: 'https://x.com/Cypher_Box',
   youtubeChannel: 'https://www.youtube.com/@Cypher_Box',
+  // Donations to the project on Geyser. Keep any ?hero=... referral code off this link.
+  geyser: 'https://geyser.fund/project/cypherbox',
   // The "Introduction to Cypher Box" tutorial on YouTube.
   tutorialVideoId: '3-HhOvCaFcE',
   hardwareGuide: 'https://bitcoinpizza.substack.com/p/these-are-the-only-7-hardware-wallets',
