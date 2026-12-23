@@ -1,7 +1,7 @@
 // The people behind Cypher Box, shown near the end of the Home page (src/components/TeamSection.astro).
 // Names stay in Latin letters on both pages, because they match each person's public profiles.
 // Photos live in src/assets/people: the two portraits come from bitcoin21.io, Ahmed Ibrahim sent his own, and the rest
-// are each person's GitHub profile picture, copied here so visitors never load anything from GitHub.
+// are each person's GitHub, X or LinkedIn profile picture, copied here so visitors never load anything from those sites.
 import type { ImageMetadata } from 'astro';
 import type { Lang } from '../i18n';
 import basemPortrait from '../assets/people/basem-alasi.jpg';
@@ -16,6 +16,9 @@ import ghAhmeddh from '../assets/people/gh-ahmeddh.png';
 import ghAli from '../assets/people/gh-achapptoyou.jpg';
 import ghMrHodl from '../assets/people/gh-mrhodlx.jpg';
 import ghMarah from '../assets/people/gh-marah-alasi.jpg';
+import xAziz from '../assets/people/x-azalmershed.jpg';
+import liMustafa from '../assets/people/li-mustafa-alahmid.jpg';
+import xMajed from '../assets/people/x-majied-akram.jpg';
 
 export type LinkKind = 'x' | 'linkedin' | 'github';
 export interface ProfileLink {
@@ -134,6 +137,30 @@ export const reviewers: Reviewer[] = [
   { name: 'max', links: [] },
 ];
 
+// People who helped fund Cypher Box, in the order the founder gave them.
+export const backers: Reviewer[] = [
+  {
+    name: 'Aziz A. AlMershed',
+    photo: xAziz,
+    links: [{ kind: 'x', href: 'https://x.com/AzAlMershed' }],
+  },
+  {
+    name: 'Sooly Kobayashi',
+    photo: soolyPortrait,
+    links: soolyLinks,
+  },
+  {
+    name: 'Mustafa Alahmid',
+    photo: liMustafa,
+    links: [{ kind: 'linkedin', href: 'https://www.linkedin.com/in/mustafa-alahmid-a01693158/' }],
+  },
+  {
+    name: 'Majed',
+    photo: xMajed,
+    links: [{ kind: 'x', href: 'https://x.com/Majied_Akram' }],
+  },
+];
+
 // Everyone with commits in github.com/CypherBoxLLC/Cypher-Box, most commits first (read 2026-12-22). The project's
 // own account is left out. Shoaib's three accounts (shoaiburrehman, shoaib-webook, shoaib-bht) count as one.
 export const contributors: Contributor[] = [
@@ -155,6 +182,8 @@ export const teamWords = {
     contributorsTitle: 'Code contributors',
     contributorsText: 'Everyone who has added code to the app on GitHub.',
     contributorsAll: 'All contributors on GitHub',
+    backersTitle: 'Backers',
+    backersText: 'They helped fund the development of Cypher Box.',
     on: { x: 'on X', linkedin: 'on LinkedIn', github: 'on GitHub' },
   },
   ar: {
@@ -165,6 +194,8 @@ export const teamWords = {
     contributorsTitle: 'المساهمون في الكود',
     contributorsText: 'كل من أضاف كودًا إلى التطبيق على GitHub.',
     contributorsAll: 'كل المساهمين على GitHub',
+    backersTitle: 'الداعمون',
+    backersText: 'ساهموا في تمويل تطوير Cypher Box.',
     on: { x: 'على X', linkedin: 'على LinkedIn', github: 'على GitHub' },
   },
 } satisfies Record<Lang, unknown>;

@@ -1,0 +1,45 @@
+---
+// A grid of small person cards (photo, name, note, profile links), used for the security reviewers and the backers.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import BrandIcon from './BrandIcon.astro';
+import Icon from './Icon.astro';
+import { teamWords, type Reviewer, type ProfileLink } from '../data/team';
+import type { Lang } from '../i18n';
+
+interface Props {
+  people: Reviewer[];
+  lang: Lang;
+}
+const { people, lang } = Astro.props;
+const w = teamWords[lang];
+
+const label = (name: string, link: ProfileLink) => `${name} ${w.on[link.kind]}`;
+---
+
+<ul class="reviewer-grid">
+  {
+    people.map((r) => (
+      <li class="reviewer">
+        {r.photo ? (
+          <Image class="person-photo" src={r.photo as ImageMetadata} alt="" width={56} height={56} densities={[1, 2]} loading="lazy" />
+        ) : (
+          <span class="person-photo person-blank"><Icon name="person" size={26} /></span>
+        )}
+        <div class="reviewer-text">
+          <p class="reviewer-name">{r.name}</p>
+          {r.note && <p class="muted small">{r.note[lang]}</p>}
+          {r.links.length > 0 && (
+            <p class="person-links person-links-sm">
+              {r.links.map((l) => (
+                <a href={l.href} rel="noopener" aria-label={label(r.name, l)} title={label(r.name, l)}>
+                  <BrandIcon name={l.kind} size={14} />
+                </a>
+              ))}
+            </p>
+          )}
+        </div>
+      </li>
+    ))
+  }
+</ul>
