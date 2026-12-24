@@ -1,8 +1,8 @@
 ---
 title: "What Are Bitcoin IOUs? Are They All Bad?"
-description: "Lightning balances, ecash and other Bitcoin IOUs help new users start small. Which ones are a stepping stone to self-custody, and which are just shitcoins?"
+description: "Lightning balances, ecash and other Bitcoin IOUs help new users start small. Which ones are a stepping stone to self-custody, and which are a dead end?"
 date: 2025-04-14
-updated: 2026-09-19
+updated: 2026-12-24
 kind: article
 cover: "./images/screenshot-2025-04-13-at-1.34.34-am.png"
 coverAlt: "What Are Bitcoin IOUs? Are They All Bad?"
@@ -20,15 +20,15 @@ A more practical solution is to receive or buy Bitcoin-backed tokens issued by a
 
 ###### Which leads to the obvious (and very valid) question:
 
-## Are All Bitcoin Tokens Shitcoins? 
+## Is All Paper Bitcoin Bad?
 
 What is a Bitcoin I-Owe-You Token exactly?
 
-A Bitcoin IOU is any off-chain representation of Bitcoin. It’s not a UTXO you control with your keys. It’s a promise. Not your keys, not your Bitcoin. An IOU is like a Bitcoin in a Schrödinger’s cat: it may or may not exist until you initiate a withdrawal to your self-custodial vault and pay actual mainnet fees. Only then do you gain certainty about whether it truly exists 🐈
+A Bitcoin IOU, or paper bitcoin, is any off-chain representation of Bitcoin. It’s not a UTXO you control with your keys. It’s a promise. Not your keys, not your Bitcoin. An IOU is like a Bitcoin in a Schrödinger’s cat: it may or may not exist until you initiate a withdrawal to your self-custodial vault and pay actual mainnet fees. Only then do you gain certainty about whether it truly exists 🐈
 
 Even though they are not Bitcoin, these tokens can differ from each other massively in how they work and what trust, security, or settlement assurances they give you. Some are closer to real Bitcoin than others. 
 
-## **Some Are Definitely Shitcoins!**
+## **Some Are Dead Ends**
 
  Let’s be honest .. some Bitcoin tokens are just garbage. If the token:
 
@@ -40,7 +40,7 @@ Even though they are not Bitcoin, these tokens can differ from each other massiv
 
 Unlike a balance on a Bitcoin-Lightning exchange such as Strike, ETFs, for example, offer no onchain withdrawals. They lock you in fiat settlement systems and function more like stocks than digital money. WBTC on Ethereum may be programmable, but it can’t travel through Lightning to settle with other Bitcoin custodians cheaply or quickly.
 
-###### So yes, some Bitcoin tokens are shitcoins.
+###### So yes, some paper bitcoin is a dead end.
 
 ###### But Some Are Genuinely Useful!
 
@@ -51,7 +51,7 @@ Unlike a balance on a Bitcoin-Lightning exchange such as Strike, ETFs, for examp
 -   Escape one custodian if there’s a rumor of insolvency,
 -   Eventually withdraw on-chain when the balance becomes large enough.
 
-They’re global, fast, many are permissionless, interoperable, and redeemable. They help new users accumulate until they can afford full trustless self-custody. That’s not shitcoin. That’s a stepping stone, a fun way to introduce newcomers to Bitcoin and progressive custody.
+They’re global, fast, many are permissionless, interoperable, and redeemable. They help new users accumulate until they can afford full trustless self-custody. That’s not a dead end. That’s a stepping stone, a fun way to introduce newcomers to Bitcoin and progressive custody.
 
 Open-source lightning custodian applications like Coinos and Blink offer a solid Bitcoin experience for newbies, plebs, and merchants. Coinos can also be accessed through the newly-released [Cypher Box](https://play.google.com/store/apps/datasafety?id=io.cypherbox.btc) wallet, and funds can be withdrawn with a click of a button to hot storage, and then another button to consolidate multiple UTXO coins into cold storage.
 
@@ -87,11 +87,11 @@ Lightning IOUs shine here where you can:
 -   Redeem on-chain when the amount justifies the fee.
 -   Unilaterally exit without the permission of the service provider if it becomes unreachable (Ark wallets only)
 
-That’s not a shitcoin. That’s liquidity, portability, and optionality.
+That’s not a dead end. That’s liquidity, portability, and optionality.
 
 Tokens that are stuck in one ecosystem (or redeemable only for fiat) are brittle. They can’t be used to flee collapsing systems, protect privacy, or help you progress to full sovereignty.
 
-So… Are All Bitcoin Tokens Shitcoins?
+So… Is All Paper Bitcoin Bad?
 
 No. Some are just wrappers for Bitcoin exposure, with no path to freedom. Some are speculative instruments, unable to settle or transact with anyone. But others, especially Lightning-compatible ones and auditable federated systems, are part of Bitcoin’s circular economy.
 
@@ -104,7 +104,7 @@ In a high-fee world, most new users will have to onboard and accumulate off-chai
 
 **The best Bitcoin tokens help people progress toward self-custody. The worst trap them in walled gardens.**
 
-So no, not all Bitcoin IOUs are shitcoins. But every IOU demands scrutiny. That’s why I believe the first step in teaching Bitcoin shouldn’t be handing someone a cold or even a hot wallet. It should be helping them understand the different types of custodians, how to assess their reputation, and preparing them to transition to self-custody once they’ve built up enough of a balance. Because real Bitcoin is the goal, and everything else is just the road there.
+So no, not all paper bitcoin is a dead end. But every IOU demands scrutiny. That’s why I believe the first step in teaching Bitcoin shouldn’t be handing someone a cold or even a hot wallet. It should be helping them understand the different types of custodians, how to assess their reputation, and preparing them to transition to self-custody once they’ve built up enough of a balance. Because real Bitcoin is the goal, and everything else is just the road there.
 
 ## Wait… is this the future we want for Bitcoin… centralized custodians? 
 
