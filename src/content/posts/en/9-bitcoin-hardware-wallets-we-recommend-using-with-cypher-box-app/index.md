@@ -1,146 +1,151 @@
 ---
-title: "5 Bitcoin Hardware Signers You Can Use With Cypher Box"
-description: "The air-gapped, Bitcoin-only hardware signers that work with the Cypher Box Cold Vault, how to connect each one, and the warnings to read first."
+title: "How to Connect a Hardware Wallet to Cypher Box"
+description: "How to connect COLDCARD Q, SeedSigner, Jade or Passport to a Cold Vault, sign a payment, order a device privately, and check its work with EntropyLab."
 date: 2026-03-06
-updated: 2026-11-26
-kind: article
-cover: "./images/711411b0-a4a4-4ce8-a354-8b1934aa3661-900x600.jpg"
-coverAlt: "5 Bitcoin Hardware Signers You Can Use With Cypher Box"
-tags: ["bitcoin","blockchain","cold-wallet","cypher","cypherbox","hardware","hot-wallet","ledger","onchain","security","seedphrase","strike","trezor"]
+updated: 2026-12-24
+kind: tutorial
+cover: "../offline-seed-signing-guide/images/seed-signing-7-connect-node.png"
+coverAlt: "The Connect Signing Device screen in Cypher Box"
+tags: ["bitcoin","cold-storage","hardware-wallet","watch-only"]
 ---
 
-### Warnings
+If you already own a hardware wallet, you can watch it from a Cold Vault in Cypher Box. The app holds only your public key. It shows your balance, gives you addresses to receive on and prepares payments, but it can't spend. Your device keeps the private keys and approves every payment.
 
-⚠️ Cold storage is **not appropriate for newbie users**. Newbies should first learn how to choose their best Bitcoin custodian or exchange and accumulate a sizeable balance (ie. 100K sats -10 M satoshies or $100 to $10,000) before jumping to self-custody. Use a hot wallet first to familiarize yourself with the Bitcoin Network, recording backup seedphrase (12-words), fees calculation, address verification etc. before jumping into cold storage. We recommend using [Strike](https://strike.me/) as an exchange and [Cypher Box](https://cypherbox.io/) as a Lighting/self-custodial Bitcoin wallet app interface.
+You don't have to buy a hardware wallet to use a Cold Vault. A spare Android phone in [Offline Seed-Signing mode](/offline-seed-signing-guide/) can do the signing instead.
 
-⚠️ In light of recent RNG and supplychain attacks on commercial hardware wallets and the increase of AI-detected exploits, we recommend adding layers of security that protect you against the vendor itself such as rolling your own entropy with dice, crosschecking with a Bitcoin calculator, creating a multisig wallet with signers from different vendors, and verifying the apps and firmware updates using the LLMs or AI agents of your choice. Example: Paste [this prompt](https://x.com/Cypher_Box/status/2083271185110868145) on your LLM terminal.  
-⚠️ Always verify your **cold storage deposit address** directly on your **hardware wallet screen**, not just in the app. Malicious software can alter the address shown on your computer or phone. Before signing any transaction, double-check all details on the device itself to ensure you’re sending funds to the correct address and not a compromised one. **Trust the device, not the app.**  
-⚠️ Bitcoin hot wallets are also good and much better than exchanges but they are less secure than cold ones.
+This page is about compatibility and safety. It isn't a ranking, and it isn't advice to buy any of these devices.
 
-⚠️ All of these wallets are open-source, meaning they are open to code audits and scrutiny. All of them come with a bitcoin-only firmware to minimize your attack surface. Three of them can support shitcoins. As a rule of thumb, shitcoins like Ethereum are not suitable for long-term investment and storage. You can store your shitcoins on hot wallets like Exodus or Metamask or even on an exchange because their use must be short and quick (i.e for speculation or sending and receiving)
+## Which devices work
 
-⚠️ All wallets are vulnerable to supply chain attacks so you have to buy the wallet from the manufacturer itself to reduce this risk. The Seedsigner is the most secure and least vulnerable device to this type of attack  
-⚠️ Bitcoin hot wallets are also good and much better than exchanges but they are less secure than cold ones.
+Cypher Box hands your device an unsigned payment (a PSBT) in one of two ways: as an animated QR code, or as a file you can move on a microSD card. Your device has to read one of the two. This guide covers four devices that sign by QR code:
 
-⚠️ **Do not forget to write down the 12-24 mnemonic words on a piece of paper or a better, a [metal plate](https://shop.keyst.one/products/keystone-tablet) (at least two copies stored in two places geographically separated from each other)**
+- COLDCARD Q, which can also sign from a microSD card
+- SeedSigner
+- Blockstream Jade, in the models with a camera
+- Foundation Passport, which can also sign from a microSD card
 
-⚠️ Do not share your mnemonic phrase with anyone, do not screenshot it, do not upload it anywhere yada yada yada…
+A device that only takes payments over a cable or Bluetooth won't work here, because Cypher Box can't send it one to sign.
 
-Don’t be scared of self-custody but be aware of the responsibility of being your own sovereign bank. Not your keys, not your 🧀
+## Connect your device
 
-### **These are the only 7 Bitcoin and Crypto hardware wallets that you should use based on my personal engineering assessment:**
+1. In Cypher Box, switch the home screen to **Cold Storage**, tap **Unlock Cold Vault**, then **Explore Cold Storage** and **Connect Device**.
+2. If you have your own Bitcoin node, connect it now, before you add anything. Tap the yellow **connect node** box, type the node's address and port, and tap **Save**. Without your own node, a public server sees every address and balance in this vault as soon as you add the key, and adding a node later can't undo that.
+3. Show the public key on your device. The steps for each one are below.
+4. Tap **Scan** and scan the QR code.
+5. Check that the first address in Cypher Box matches the first address on your device.
 
-#### Seedsigner (Airgapped)
+**Scan the QR code instead of pasting the key when you can.** The code usually carries your device's fingerprint along with the key. A key pasted on its own leaves the fingerprint out, and some devices then refuse to sign.
 
-![SeedSigner: Air-gapped DIY Bitcoin Signing Device](./images/substackcdn-com-b176efb020.jpg)
+**Use a Native SegWit account.** Its key normally starts with **zpub** and its addresses start with **bc1q**. If you paste a key that starts with xpub, Cypher Box looks for older addresses that start with 1, and your balance won't show.
 
-**🔐 Security ⭐️⭐️⭐️⭐️⭐️**
+### COLDCARD Q
 
-**📱 Convenience ⭐️**
+**Check how old your seed is first.** In July 2026 COLDCARD's maker announced a firmware bug that made new seeds easier to guess, and people lost bitcoin to it. On the Q, it affects seeds made on firmware older than 1.5.0Q. Updating the firmware doesn't repair a seed you already have, and neither does a passphrase. If yours may be affected, follow [the maker's migration guide](https://coldcard.com/security/migrate) and move your bitcoin to a new seed before you do anything else.
 
-**🫰 $50**
+To connect it, choose **Advanced/Tools**, **Export Wallet** and **Key Expression**. Press ENTER, pick **Segwit P2WPKH**, then press the **QR** key to show the code.
 
-The Seedsigner in my opinion is the most secure wallet because it doesn’t store your private keys on your device, instead, you will convert your words into a QR code which you can just scan whenever you want to sign and send transactions. It’s also super cheap and available almost everywhere in the world. Its only problem is that it’s a DIY device, meaning you have to buy the parts and assemble them together with your own hands. It’s super fun tho!  
-Where to buy it and how to assemble it: https://seedsigner.com
+Pick **Key Expression**, not **Sparrow** or **Generic JSON**. With those two, Cypher Box shows the right balance but misreads part of the export, so the COLDCARD can't sign your payments.
 
-Video Tutorial: [Seedsigner BTC Sessions](https://www.youtube.com/watch?v=AZqlIkJf0mA)  
-*How how to obtain its public key in order to interact with it on [Cypher Box](https://cypherbox.io/) app:  
-**Main Menu → Seeds → Select Your Seed → Xpub Details***
+### SeedSigner
 
-*This will show the public key QR (xpub) on the device’s screen**.** You can then create a Cold Vault on Cypher Box by scanning or importing your Seedsigner’s public key QR.*
+Load your seed, then choose **Export xpub**, **Single Sig** and **Native Segwit**. Keep the animated QR code, which is the default format.
 
-#### **Blockstream Jade** **(Airgapped)**
+### Blockstream Jade
 
-![Blockstream on Twitter: "We're excited to announce our new Jade firmware  portal so you can get keep your #BlockstreamJade at the cutting edge of  #Bitcoin development. This is the first step in](./images/substackcdn-com-1f924528f9.jpg)
+Start Jade in QR mode, then choose **Options**, **Wallet** and **Export Xpub**. The default setting is already the right one: single-signature Native SegWit. [Blockstream's guide](https://help.blockstream.com/blockstream-jade/use-jade-air-gapped/add-jade-plus-to-an-air-gap-supported-app) shows each screen.
 
-**🔐 Security ⭐️⭐️⭐️⭐️⭐️**
+### Foundation Passport
 
-**📱 Convenience ⭐️⭐️⭐️⭐️**
+Choose **Manage Account**, then **Connect Wallet**. Cypher Box isn't in the list, so pick **Sparrow**, then **Single-sig** and **QR Code**. [Foundation's guide](https://docs.foundation.xyz/passport/connect) shows each screen.
 
-**🫰 $80**
+## Sign a payment by QR code
 
-The Jade is a cute cypherpunk wallet. It’s simple, super secure, and can manage your beetcoin from mobile or desktop. No shitcoins, which is great!
+1. Open your Cold Vault and go to **Capsules**. Tick the capsules you want to spend and tap **Send**.
+2. Paste the address you're paying, check the amount and the network fee, and tap **Next**. Cypher Box shows the unsigned payment as an animated QR code.
+3. Scan it with your device. If your device can't read it, switch between **UR** and **BBQr** under the code. COLDCARD Q needs **BBQr**: tap it first, then press the **QR** key on the COLDCARD.
+4. On the device's own screen, check the address, the amount and the fee. Then approve it.
+5. In Cypher Box, tap **Next**, then **Scan**, and scan the signed payment. Check it once more, and slide to send.
 
-<https://store.blockstream.com/?code=ER2yaxdfGZwx>
+### Sign with a microSD card instead
 
-How to use it: [video tutorial](https://www.youtube.com/watch?v=_U1jsTeqbTw)  
-*How how to obtain its public key in order to interact with it on [Cypher Box](https://cypherbox.io/) app:  
-**Main Menu → Wallet Settings → Export xpub***
+COLDCARD Q and Passport can do this. On a COLDCARD Q, use the card when you spend more than about five capsules at once, because the code it shows for a larger payment is one that Cypher Box can't read yet.
 
-*This will show the public key QR (xpub) on the device’s screen**.** You can then create a Cold Vault on Cypher Box by scanning your Jade’s public key QR.*
+1. On the screen with the QR code, tap **Export** and save the file to the card. Most phones need a small card reader for this.
+2. Put the card in your device. On a COLDCARD Q, choose **Ready To Sign**. Check the address, the amount and the fee on its screen, then approve.
+3. Put the card back in the phone. In Cypher Box, tap **Next**, then **Import**, and pick the signed file. COLDCARD Q saves two, ending in **-signed.psbt** and **-final.txn**, and either one works.
+4. Check the payment once more, and slide to send.
 
-#### Bitbox
+## Before you buy one
 
-![](./images/substackcdn-com-72d68a7199.jpg)
+You don't need to buy anything to use a Cold Vault. A [spare Android phone](/offline-seed-signing-guide/) can sign for you, and buying one tells nobody that you hold bitcoin. If you still want a dedicated device, two risks start before it reaches your door.
 
-**🔐 Security ⭐️⭐️⭐️⭐️**
+### Supply chain attacks
 
-**📱 Convenience ⭐️⭐️⭐️⭐️**
+A device can be changed before you ever open the box: in a warehouse, at a reseller or in the post. This has happened. Hidden parts were found inside a hardware wallet sold through a reseller. They were built to read the recovery phrase during setup and send it out over a mobile network.
 
-**🫰 $125 (after 10% discount)**
+- **Buy from the maker's own shop.** A place on a list of approved resellers isn't a guarantee. Never buy a used device.
+- **Check the packaging the way the maker describes.** A COLDCARD Q comes in a sealed bag with a number on it, and the device shows the same number when you first turn it on. If the two differ, don't use it. Wait for the green **GENUINE** light before you type a PIN.
+- **Refuse a device that is already set up.** If it comes with a PIN or a recovery phrase, someone else has the keys.
+- **Update the firmware before you make a seed.** Get it only from the maker's website, and check its signature.
 
-The Bitbox is a cool bitcoin-only, or multicoin wallet. Never tried it myself but every person who did usually never stops talking about it. Open-source, good opsec, intuitive user interface. The wallet is not airgapped, meaning you need to plug it into another device, such as a laptop or phone, to broadcast transactions. Some might see this as an increase in the attack surface; however, the company claims that airgapping is not really necessary for reasons you can read about [here](https://shiftcrypto.ch/blog/does-airgap-make-bitcoin-hardware-wallets-more-secure/).
+Your own dice protect you from weak random numbers, but not from a hidden radio that reads the screen. Only multisig with devices from different makers covers that.
 
-How to use it: [video tutorial](https://www.youtube.com/watch?v=6D4FgJo3j64)
+### Data breaches
 
-*How how to obtain its public key in order to interact with it on [Cypher Box](https://cypherbox.io/) app:  
-**BitBox App → Settings → Show xpub***
+A shop that sells you a hardware wallet learns your name, address, email and phone number, and so does the delivery company. Put together, those orders are a list of people who hold bitcoin and where they live. Several hardware wallet makers and their delivery partners have leaked lists like this, some of them in 2026. People on them get fake emails, fake letters and fake replacement devices.
 
-*This will show the public key QR (xpub) on your computer or phone screen**.** Take a screenshot or export it. You can then create a Cold Vault on Cypher Box by scanning or importing your BitBox’s public key QR.*
+### How to order one privately
 
-#### Passport (Airgapped)
+- **Pay cash in person if you can.** Some makers sell at bitcoin conferences. You give no name and no address. Check the seal just as carefully.
+- **Don't send it to your home.** Use a PO box, a parcel locker or a pickup point.
+- **Use an email address you made for this order only.** Order as a guest, and leave the phone number empty if the shop allows it.
+- **Pay with bitcoin if the shop takes it, but not from your savings.** Pay over Lightning or from a small separate capsule, so the shop can't see the rest of your coins. A card payment leaves the shop's name on your bank statement.
+- **Ask the shop to delete your details** once the device has arrived and works.
+- **Destroy the shipping label and the box**, and don't post a photo of your new device.
+- **Expect fake messages anyway.** No maker will ask for your recovery phrase, or send you a replacement you didn't ask for.
 
-![Passport by Foundation](./images/substackcdn-com-6e08124d51.png)
+## Check the device's work with EntropyLab
 
-🔐 **Security** ⭐️⭐️⭐️⭐️
+[EntropyLab](https://entropylab.online) is a free, open-source Bitcoin calculator that runs in a single web page, without the internet. It was made separately from Cypher Box and from your device, so it can give you a second opinion on both.
 
-📱 **Convenience** ⭐️⭐️⭐️⭐️
+Four rules keep this safe:
 
-**🫰 200 $**
+- **Run it on something that stays offline**, such as a spare phone in Airplane Mode or a computer that never goes online. Download the page on another computer, [verify your download](https://github.com/OogaBoogaX/entropylab/blob/rock/docs/Verify_Your_Download.md), and copy it over.
+- **Never type your real dice rolls or recovery phrase into it.** Use a practice seed, as shown below.
+- **Use it only to check.** EntropyLab calls itself experimental, so don't use it to make the wallet you'll keep your savings in.
+- **Wipe it when you finish.** Tap the red power button, confirm with **End Session**, and close the tab.
 
-Foundation Device’s Passport is a pretty luxurious and durable device dedicated to Bitcoin. It’s open-source and super secure but it comes with a hefty price tag 😬 It features a fully open-source design, air-gapped QR-code signing, a secure element for key storage, and a sleek mobile-friendly interface. All components, including the firmware and hardware, are verifiable, ensuring no hidden backdoors. With a removable battery and intuitive navigation, it’s built for both security-conscious users and beginners looking for a seamless self-custody experience.
+### Check your addresses
 
-How to use it: [video tutorial](https://www.youtube.com/watch?v=_uGZHg64wwA)
+1. Save your public key from the device to a microSD card. On a COLDCARD Q it's the same **Key Expression** export, saved to the card instead of shown as a QR code.
+2. In EntropyLab, open **Keys** and choose **Seed phrase**. Paste only the part of the key that starts with **xpub** or **zpub**, without the square brackets in front of it.
+3. Keep the script type on **Native SegWit** and tap **Derive Key**.
+4. Compare the first receiving addresses with the ones on your device and in Cypher Box. All three must match.
 
-*How how to obtain its public key in order to interact with it on [Cypher Box](https://cypherbox.io/) app:  
-**Main Menu → Wallets → Select Your Wallet → Advanced → Export xpub***
+A public key can't spend your bitcoin, but anyone who has it can see all your addresses and your balance. Treat it as private.
 
-*This will show the public key QR (xpub) on the device’s screen**.** You can then create a Cold Vault on Cypher Box by scanning or importing your Passport’s public key QR.*
+### Inspect a payment before and after you sign
 
-#### Trezor ( NOT RECOMMENDED ANYMORE)
+1. In Cypher Box, tap **Export** on the screen with the QR code, and move the file to your offline device with a microSD card.
+2. In EntropyLab, open **Txns**, then **PSBT Inspector**. Tap **Upload .psbt File** and **Inspect**. Check who gets paid, how much, the fee, and that the rest comes back to one of your own addresses.
+3. After you sign, load the signed file the same way. Open **Check what the signer changed**, add the file you exported in step 1, and tap **Inspect** again. EntropyLab compares the two and shows its verdict at the top. The addresses and amounts must be the same as before.
 
-![Trezor Shortens Supply Cycle by Producing Their Own Chips for Hardware  Wallets - The BTC Times](./images/substackcdn-com-52e21b2c21.jpg)
+### Check the dice rolls on a COLDCARD Q
 
-**🔐 Security ⭐️⭐️⭐️**
+Do this on a new COLDCARD Q, after you update it and before you make your real seed. It shows that the device turns your rolls into the right words.
 
-**📱Convenience ⭐️⭐️⭐️⭐️⭐️**
+1. On the COLDCARD, choose **New Seed Words**, **Advanced** and **12 Word Dice Roll**. Roll a real die 50 times, type in each roll, and write the rolls down. This is only for practice.
+2. In EntropyLab, open **Keys** and choose **Dice rolls** and **12 words**. Under Dice roll options pick **Base 10 \[1-6\] / Hashed rolls**, and type the same rolls.
+3. Both must show the same 12 words. Tap **Derive Key**, and check that the first addresses match the ones in the COLDCARD's **Address Explorer**.
+4. Erase the practice seed: **Advanced/Tools**, **Danger Zone**, **Seed Functions**, **Destroy Seed**. Never send bitcoin to it.
+5. Make your real seed with new rolls. Type them only into the COLDCARD, and don't write them down or keep them.
 
-**🫰$60, $186**
+**12 Word Dice Roll** uses your dice and nothing else, so the seed is only as good as your rolls. Use a real die, and roll at least 50 times for 12 words or 99 times for 24. The normal **12 Words** and **24 Words** choices mix your rolls with the COLDCARD's own random numbers, so EntropyLab can't repeat them. For those, COLDCARD has [its own checking tool](https://coldcard.com/docs/verifying-dice-roll-math/).
 
-Trezor wallet is very a popular open-source bitcoin-only and multicoin wallet. The model T and model One are more or less the same, the only difference really is that the T has a touchscreen.
+## Before you move your savings
 
-How to use it: [video tutorial](https://www.youtube.com/watch?v=TtlgE2Fx3m8)  
-*How how to obtain its public key in order to interact with it on [Cypher Box](https://cypherbox.io/) app:  
-On the **Trezor** hardware wallet, you cannot view the **xpub** directly on the device screen, but you can export it through the **Trezor Suite** app.*
-
-*To access it:  
-**Trezor Suite app → Accounts → Account Details → Show public key (xpub)***
-
-  
-Final thoughts… **cheesy garlic** **bread**
-
-![](./images/substackcdn-com-b59c2dea20.jpg)
-
-🧀 Generally-speaking, you should try to keep all your wallets and mnemonics in safe deposit boxes
-
-🧀 Use a metal plate like the Keystone Tablet Plus to write your mnemonics
-
-🧄 Don’t use a closed-source wallet such as Ledger, Safepal, or Trust
-
-🥖 For storing very large amount of bitcoin, you need to learn how to upgrade to multisig storage. This will massively increase security, flexibility, and redundancy.
-
-🍅 Don’t over-complicate your self-custody scheme
-
-##### *I will update this article if a new wallet proves itself worthy of being included in my superior list, or if I find any vunrabilities in the ones we talked about.*
-
-##### *Subscribe to my Substack for more Pizza. I post easy-to-digest Bitcoin and Lightning tech articles. And follow me on Linkedin, Basem Alasi, and Twitter @Bamskki.*
+- **Start small.** Receive a small amount, then send it back out. Move the rest only after both have worked.
+- **Trust the device's screen, not the phone's.** Malware on a phone can show you the wrong address. Compare every receiving address with the one on your device.
+- **Use your own dice if your device allows it.** Your seed then doesn't depend only on the device's random numbers.
+- **Write your recovery phrase on paper or metal.** Keep two copies in two different places. Never photograph it, type it into a website or share it with anyone.
+- **For larger savings, consider multisig.** In an app such as Sparrow or Nunchuk you can require keys from devices by different makers, so one bad device can't move your bitcoin.
