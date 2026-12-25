@@ -1426,6 +1426,10 @@ img {
   font-size: 1.3rem;
   margin-top: 1.8em;
 }
+/* a link to a heading stops below the sticky header */
+.prose :is(h2, h3) {
+  scroll-margin-top: 100px;
+}
 .prose h4,
 .prose h5,
 .prose h6 {

@@ -4,8 +4,8 @@ description: "How to connect COLDCARD Q, SeedSigner, Jade or Passport to a Cold 
 date: 2026-03-06
 updated: 2026-12-24
 kind: tutorial
-cover: "../offline-seed-signing-guide/images/seed-signing-7-connect-node.png"
-coverAlt: "The Connect Signing Device screen in Cypher Box"
+cover: "./images/hardware-cover.png"
+coverAlt: "Connect a hardware wallet to a Cold Vault in Cypher Box: the home screen with Unlock Cold Vault, and a payment shown as a QR code to sign"
 tags: ["bitcoin","cold-storage","hardware-wallet","watch-only"]
 ---
 
@@ -19,65 +19,18 @@ This page is about compatibility and safety. It isn't a ranking, and it isn't ad
 
 Cypher Box hands your device an unsigned payment (a PSBT) in one of two ways: as an animated QR code, or as a file you can move on a microSD card. Your device has to read one of the two. This guide covers four devices that sign by QR code:
 
-- COLDCARD Q, which can also sign from a microSD card
+- COLDCARD Q (a microSD card works too, but you don't need one)
 - SeedSigner
 - Blockstream Jade, in the models with a camera
-- Foundation Passport, which can also sign from a microSD card
+- Foundation Passport (a microSD card works too)
 
 A device that only takes payments over a cable or Bluetooth won't work here, because Cypher Box can't send it one to sign.
 
-## Connect your device
-
-1. In Cypher Box, switch the home screen to **Cold Storage**, tap **Unlock Cold Vault**, then **Explore Cold Storage** and **Connect Device**.
-2. If you have your own Bitcoin node, connect it now, before you add anything. Tap the yellow **connect node** box, type the node's address and port, and tap **Save**. Without your own node, a public server sees every address and balance in this vault as soon as you add the key, and adding a node later can't undo that.
-3. Show the public key on your device. The steps for each one are below.
-4. Tap **Scan** and scan the QR code.
-5. Check that the first address in Cypher Box matches the first address on your device.
-
-**Scan the QR code instead of pasting the key when you can.** The code usually carries your device's fingerprint along with the key. A key pasted on its own leaves the fingerprint out, and some devices then refuse to sign.
-
-**Use a Native SegWit account.** Its key normally starts with **zpub** and its addresses start with **bc1q**. If you paste a key that starts with xpub, Cypher Box looks for older addresses that start with 1, and your balance won't show.
-
-### COLDCARD Q
-
-**Check how old your seed is first.** In July 2026 COLDCARD's maker announced a firmware bug that made new seeds easier to guess, and people lost bitcoin to it. On the Q, it affects seeds made on firmware older than 1.5.0Q. Updating the firmware doesn't repair a seed you already have, and neither does a passphrase. If yours may be affected, follow [the maker's migration guide](https://coldcard.com/security/migrate) and move your bitcoin to a new seed before you do anything else.
-
-To connect it, choose **Advanced/Tools**, **Export Wallet** and **Key Expression**. Press ENTER, pick **Segwit P2WPKH**, then press the **QR** key to show the code.
-
-Pick **Key Expression**, not **Sparrow** or **Generic JSON**. With those two, Cypher Box shows the right balance but misreads part of the export, so the COLDCARD can't sign your payments.
-
-### SeedSigner
-
-Load your seed, then choose **Export xpub**, **Single Sig** and **Native Segwit**. Keep the animated QR code, which is the default format.
-
-### Blockstream Jade
-
-Start Jade in QR mode, then choose **Options**, **Wallet** and **Export Xpub**. The default setting is already the right one: single-signature Native SegWit. [Blockstream's guide](https://help.blockstream.com/blockstream-jade/use-jade-air-gapped/add-jade-plus-to-an-air-gap-supported-app) shows each screen.
-
-### Foundation Passport
-
-Choose **Manage Account**, then **Connect Wallet**. Cypher Box isn't in the list, so pick **Sparrow**, then **Single-sig** and **QR Code**. [Foundation's guide](https://docs.foundation.xyz/passport/connect) shows each screen.
-
-## Sign a payment by QR code
-
-1. Open your Cold Vault and go to **Capsules**. Tick the capsules you want to spend and tap **Send**.
-2. Paste the address you're paying, check the amount and the network fee, and tap **Next**. Cypher Box shows the unsigned payment as an animated QR code.
-3. Scan it with your device. If your device can't read it, switch between **UR** and **BBQr** under the code. COLDCARD Q needs **BBQr**: tap it first, then press the **QR** key on the COLDCARD.
-4. On the device's own screen, check the address, the amount and the fee. Then approve it.
-5. In Cypher Box, tap **Next**, then **Scan**, and scan the signed payment. Check it once more, and slide to send.
-
-### Sign with a microSD card instead
-
-COLDCARD Q and Passport can do this. On a COLDCARD Q, use the card when you spend more than about five capsules at once, because the code it shows for a larger payment is one that Cypher Box can't read yet.
-
-1. On the screen with the QR code, tap **Export** and save the file to the card. Most phones need a small card reader for this.
-2. Put the card in your device. On a COLDCARD Q, choose **Ready To Sign**. Check the address, the amount and the fee on its screen, then approve.
-3. Put the card back in the phone. In Cypher Box, tap **Next**, then **Import**, and pick the signed file. COLDCARD Q saves two, ending in **-signed.psbt** and **-final.txn**, and either one works.
-4. Check the payment once more, and slide to send.
-
 ## Before you buy one
 
-You don't need to buy anything to use a Cold Vault. A [spare Android phone](/offline-seed-signing-guide/) can sign for you, and buying one tells nobody that you hold bitcoin. If you still want a dedicated device, two risks start before it reaches your door.
+Already have a device? Go straight to [Connect your device](#connect-your-device).
+
+If you're buying one, two risks start before it reaches your door: someone can tamper with the device, and someone can learn that you hold bitcoin. A spare phone lowers both, because nobody who sells or ships it knows what you'll use it for.
 
 ### Supply chain attacks
 
@@ -103,6 +56,88 @@ A shop that sells you a hardware wallet learns your name, address, email and pho
 - **Ask the shop to delete your details** once the device has arrived and works.
 - **Destroy the shipping label and the box**, and don't post a photo of your new device.
 - **Expect fake messages anyway.** No maker will ask for your recovery phrase, or send you a replacement you didn't ask for.
+
+## Connect your device
+
+### 1. Open a Cold Vault
+
+On the home screen, switch to **Cold Storage** and tap **Unlock Cold Vault**. Then tap **Explore Cold Storage** and **Connect Device**.
+
+![Opening a Cold Vault in Cypher Box: on Cold Storage tap Unlock Cold Vault, then Explore Cold Storage, then Connect Device](./images/hardware-1-unlock-cold-vault.png)
+
+### 2. Connect your own node before you add your key
+
+**Do this before you add your key, because you can't undo it later.** Without your own node, Cypher Box asks a public server that someone else runs. As soon as you add your key, that server can see every address in this vault, its full history and its balance, along with your phone's internet address. It can't take your bitcoin, but it can tell that all these coins belong to one person. If you connect a node later, the server still knows what it has already seen.
+
+1. Tap the yellow **Privacy-security measure - connect node (optional)** box.
+2. Under **Electrum Server**, type your node's address and port. The port is usually 50001.
+3. Tap **Save**. When you go back, the box is blue and says **Node connected**.
+
+![Connecting your own node in Cypher Box: tap the yellow connect node box, enter your node's address and port and tap Save, then the box says Node connected and you can tap Scan, Paste or Import](./images/hardware-2-connect-node.png)
+
+Your node needs an Electrum server, such as electrs or Fulcrum. Bitcoin Core on its own isn't enough. Your phone also has to be able to reach it, for example on the same Wi-Fi.
+
+**No node yet?** You can tick **Ignore** and carry on, but this vault loses that privacy for good. If you plan to run a node soon, set it up first and add your key after that.
+
+### 3. Scan, import or paste your public key (xpub or zpub)
+
+Your public key lets Cypher Box watch your bitcoin, but not spend it. First show it on your device as a QR code (the steps for each device are below), or save it to a file. Then add it in Cypher Box in one of three ways:
+
+- **Scan** the QR code on your device's screen. This is the easiest way.
+- **Import** the file your device saved to a microSD card.
+- **Paste** the key, if you copied it from the device's companion app.
+
+Then check that the first address in Cypher Box matches the first address on your device.
+
+**Scan or import if you can.** The QR code or file usually carries your device's fingerprint along with the key. A key pasted on its own leaves the fingerprint out, and some devices then refuse to sign.
+
+**Use a Native SegWit account.** Its addresses start with **bc1q**. Its key starts with **zpub**, or with **xpub** when the account's details come in square brackets in front of it, like **\[a1b2c3d4/84h/0h/0h\]xpub...** Copy the whole line, brackets included. If you paste an xpub without them, Cypher Box looks for older addresses that start with 1, and your balance won't show.
+
+**Never type or paste your 12 or 24 words here.** Cypher Box needs only the public key.
+
+## Show the public key on your device
+
+### COLDCARD Q
+
+**Check how old your seed is first.** In July 2026 COLDCARD's maker announced a firmware bug that made new seeds easier to guess, and people lost bitcoin to it. On the Q, it affects seeds made on firmware older than 1.5.0Q. Updating the firmware doesn't repair a seed you already have, and neither does a passphrase. If yours may be affected, follow [the maker's migration guide](https://coldcard.com/security/migrate) and move your bitcoin to a new seed before you do anything else.
+
+To connect it, choose **Advanced/Tools**, **Export Wallet** and **Key Expression**. Press ENTER, pick **Segwit P2WPKH**, then press the **QR** key to show the code.
+
+Pick **Key Expression**, not **Sparrow** or **Generic JSON**. With those two, Cypher Box shows the right balance but misreads part of the export, so the COLDCARD can't sign your payments.
+
+### SeedSigner
+
+Load your seed, then choose **Export xpub**, **Single Sig** and **Native Segwit**. Keep the animated QR code, which is the default format.
+
+### Blockstream Jade
+
+Start Jade in QR mode, then choose **Options**, **Wallet** and **Export Xpub**. The default setting is already the right one: single-signature Native SegWit. [Blockstream's guide](https://help.blockstream.com/blockstream-jade/use-jade-air-gapped/add-jade-plus-to-an-air-gap-supported-app) shows each screen.
+
+### Foundation Passport
+
+Choose **Manage Account**, then **Connect Wallet**. Cypher Box isn't in the list, so pick **Sparrow**, then **Single-sig** and **QR Code**. [Foundation's guide](https://docs.foundation.xyz/passport/connect) shows each screen.
+
+## Sign a payment by QR code
+
+1. Open your Cold Vault and go to **Capsules**. Tick the capsules you want to spend and tap **Send**.
+2. Paste the address you're paying, check the amount and the network fee, and tap **Next**. Cypher Box shows the unsigned payment as an animated QR code.
+3. Pick the format above the code, then scan the code with your device. A COLDCARD Q needs **BBQr**: tap it first, then press the **QR** key on the COLDCARD. Other devices can start with **UR**, and if yours can't read it, try **BBQr**.
+4. On the device's own screen, check the address, the amount and the fee. Then approve it. The device shows the signed payment as a QR code.
+5. In Cypher Box, scroll down and tap the blue **Next** button. The small **Next** under the code only changes the picture. Then tap **Scan** and scan the code on your device.
+6. Check the payment once more, and slide to send.
+
+![Signing a payment by QR code in Cypher Box: choose BBQr for a COLDCARD Q and scan the code with the device, then tap Scan to read the signed payment, then Slide to Send](./images/hardware-3-sign.png)
+
+**A COLDCARD Q doesn't need a microSD card for this.** It reads the payment with its camera and shows the signed one on its screen. There is one exception for now: if you spend more than about five capsules at once, Cypher Box can't read the code that the COLDCARD shows for a signed payment that big. For those, use a microSD card, or spend fewer capsules at a time.
+
+### Sign with a microSD card instead
+
+COLDCARD Q and Passport can also do this.
+
+1. On the screen with the QR code, tap **Export** and save the file to the card. Most phones need a small card reader for this.
+2. Put the card in your device. On a COLDCARD Q, choose **Ready To Sign**. Check the address, the amount and the fee on its screen, then approve.
+3. Put the card back in the phone. In Cypher Box, tap **Next**, then **Import**, and pick the signed file. COLDCARD Q saves two, ending in **-signed.psbt** and **-final.txn**, and either one works.
+4. Check the payment once more, and slide to send.
 
 ## Check the device's work with EntropyLab
 
