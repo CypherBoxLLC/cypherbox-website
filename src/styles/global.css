@@ -1457,6 +1457,9 @@ img {
 .prose li {
   margin-bottom: 0.4em;
 }
+.prose li > ul {
+  margin: 0.4em 0 0.6em;
+}
 .prose blockquote {
   margin: 1.5em 0;
   padding: 2px 0 2px 18px;

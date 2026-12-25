@@ -4,4 +4,8 @@ order: 16
 group: bark
 ---
 
-Your money isn't gone, and getting it back is easy: open the app and tap **Recover** on the expired capsule, and Cypher Box asks Second.tech to give the sats back. However, this needs trust in the server and its cooperation. Until the capsule is recovered, the server holds those sats, and a malicious or offline server could fail to send them back, or even sweep them unilaterally. So refresh your capsules before they expire, and if one does expire, recover it right away.
+You lose control of those sats. The Second.tech server can now claim them, and you can no longer take them on-chain yourself with an Emergency Exit.
+
+Second.tech still gives expired capsules back today. Open the app and tap **Recover** on the expired capsule, and Cypher Box asks the server to refresh it into a new one. This usually takes about an hour. But the decision is entirely the server's: [Second.tech's terms](https://second.tech/terms) say it may return the sats, but doesn't have to. It could refuse, change its policy or be offline.
+
+So refresh your capsules before they expire. If one does expire, recover it right away, and never count on recovery as a guarantee.
