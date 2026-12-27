@@ -5,10 +5,10 @@
 const REPO = 'https://github.com/CypherBoxLLC/Cypher-Box';
 
 export const APK_RELEASE = {
-  version: '0.1.14',
-  tag: 'v0.1.14-vc46',
-  file: 'cypherbox-0.1.14-vc46.apk',
-  sha256: '730f5c17eabe80523f80bd90231ea29c42619b6bfa242a88be06a7e05183a108',
+  version: '0.1.15',
+  tag: 'v0.1.15-vc48',
+  file: 'cypherbox-0.1.15-vc48.apk',
+  sha256: '542e839f3366de7324976a0a47dbab5271a3ef8b6df05845edcd81086c95654e',
 } as const;
 
 export const apkPage = `${REPO}/releases/tag/${APK_RELEASE.tag}`;
