@@ -15,9 +15,9 @@
     "@fontsource/archivo": "5.3.1",
     "@fontsource/lato": "5.3.1",
     "@fontsource/tajawal": "5.3.1",
-    "astro": "7.4.1"
+    "astro": "7.5.2"
   },
   "devDependencies": {
-    "wrangler": "4.173.1"
+    "wrangler": "4.176.1"
   }
 }
