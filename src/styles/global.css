@@ -1255,6 +1255,14 @@ img {
 .lang-ar .prose code {
   unicode-bidi: isolate;
 }
+/* A long value in running text, such as a key fingerprint, breaks onto the next line instead of running off the page. */
+.prose :not(pre) > code {
+  overflow-wrap: anywhere;
+}
+/* Something the reader types exactly as written stays on one line. */
+.prose .nowrap {
+  white-space: nowrap;
+}
 @media (max-width: 640px) {
   .verify-apk dl > div {
     grid-template-columns: 1fr;

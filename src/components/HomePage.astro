@@ -18,7 +18,8 @@ import { SITE } from '../data/site';
 import { ui, localePath, type Lang } from '../i18n';
 import { getPosts, postSlug } from '../lib/posts';
 import tutorialThumb from '../assets/home/tutorial-thumb.jpg';
-import signingCover from '../content/posts/en/offline-seed-signing-guide/images/seed-signing-cover.png';
+import signingCoverEn from '../content/posts/en/offline-seed-signing-guide/images/seed-signing-cover.png';
+import signingCoverAr from '../content/posts/ar/offline-seed-signing-guide/images/seed-signing-cover.png';
 
 interface Props {
   lang: Lang;
@@ -27,8 +28,8 @@ const { lang } = Astro.props;
 const c = home[lang];
 const t = ui[lang];
 const other: Lang = lang === 'en' ? 'ar' : 'en';
-// The Seed-Signing guide is in English; Arabic readers land on its Arabic video.
-const signingGuide = lang === 'ar' ? '/offline-seed-signing-guide/#video-ar' : '/offline-seed-signing-guide/';
+const signingGuide = localePath(lang, '/offline-seed-signing-guide/');
+const signingCover = lang === 'ar' ? signingCoverAr : signingCoverEn;
 // The articles shown on Home, in this order. Seed-Signing has its own section at the top, so it isn't repeated here.
 // Arabic readers get an Arabic version when one exists, else the English one.
 const FEATURED = ['how-to-use-your-bark-vault', '9-bitcoin-hardware-wallets-we-recommend-using-with-cypher-box-app'];

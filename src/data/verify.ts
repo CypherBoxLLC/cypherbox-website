@@ -219,7 +219,7 @@ export const verify: Record<Lang, VerifyCopy> = {
       items: [
         `[SECURITY.md](${REPO_DOCS.security}): كيف تفحص تطبيق Google Play خطوة بخطوة (بالإنجليزية)`,
         `[BUILD.md](${REPO_DOCS.build}): البناء كاملًا، وما يغطّيه فحص إعادة الإنتاج (بالإنجليزية)`,
-        '[دليل التوقيع المعزول](/offline-seed-signing-guide/): الفحوص نفسها لهاتف التوقيع (بالإنجليزية)',
+        '[دليل التوقيع المعزول](/ar/offline-seed-signing-guide/): الفحوص نفسها لهاتف التوقيع',
       ],
     },
   },
