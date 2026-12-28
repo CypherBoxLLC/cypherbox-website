@@ -63,7 +63,7 @@ export const security: Record<Lang, SecurityCopy> = {
       {
         key: 'seedqr',
         name: 'التوقيع بـ SeedQR',
-        href: '/offline-seed-signing-guide/',
+        href: '/ar/offline-seed-signing-guide/',
         line: 'هاتف غير متصل بالإنترنت يوقّع من SeedQR (صيغة SeedSigner)، ثم يمحو عبارة الاسترداد.',
       },
       { key: 'multisig', name: 'التوقيع المتعدد', line: 'الإنفاق يحتاج إلى أكثر من مفتاح، وهاتف التوقيع واحد منها.' },

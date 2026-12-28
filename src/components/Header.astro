@@ -13,7 +13,7 @@ const t = ui[lang];
 const other: Lang = lang === 'en' ? 'ar' : 'en';
 const links = [
   { href: localePath(lang, '/#vaults'), label: t.navVaults },
-  { href: '/offline-seed-signing-guide/', label: t.navSigning },
+  { href: localePath(lang, '/offline-seed-signing-guide/'), label: t.navSigning },
   { href: '/articles/', label: t.navArticles },
   { href: localePath(lang, '/faq/'), label: t.navFaq },
 ];
