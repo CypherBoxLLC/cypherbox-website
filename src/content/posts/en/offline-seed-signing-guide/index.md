@@ -2,7 +2,7 @@
 title: "Offline Seed-Signing: Bitcoin cold storage on a spare Android phone"
 description: "Turn a spare Android phone into an offline Bitcoin signer with Cypher Box: a seed from your own dice, nothing secret kept on the phone, checked in EntropyLab."
 date: 2026-11-24
-updated: 2026-12-22
+updated: 2026-12-31
 kind: tutorial
 cover: "./images/seed-signing-cover.png"
 coverAlt: "Offline Seed-Signing, cold storage on a spare Android phone"
@@ -56,7 +56,7 @@ Two things stay visible: your coins on the blockchain, and your online phone. Th
 -   A spare Android phone with a working camera. It stays offline for good, so pick one you won't want back.
 -   Your everyday phone with the latest Cypher Box from Google Play or the App Store. This is the online phone.
 -   A real six-sided die, a pen and paper.
--   A SeedQR template (a printed grid of 25 by 25 squares) or a steel plate.
+-   Our [printable backup sheet](/downloads/cypher-box-seedqr-sheet-en.pdf) (one A4 page with 2 SeedQR cards and 2 cards for your 12 words). For metal, use a plate with a grid of 25 by 25 squares, such as [ColdQR 25x25](https://www.gobrrr.me/product/coldqr-titanium-backup/) or [SteelQR C24](https://novasapien.com/product/steelqr/). Check the size before you buy: plates sold for 12 words are often 21 by 21 and don't fit.
 -   A copy of EntropyLab, the free checking tool. Step 5 explains where to get it.
 -   Ideally, your own Bitcoin node with an Electrum server, so your balance stays private. Step 6 connects it.
 -   About an hour. Copying the SeedQR by hand takes about 20 minutes of it.
@@ -95,7 +95,7 @@ To add one, turn on **Add a passphrase (optional)** on Create a Seed, type it tw
 
 ## Step 4: Back it up, then check your copy
 
-The phone shows your 12 words only this once. Tap **View** when no one can see your screen, and write the words on paper, in order. Then open the **SeedQR** tab and copy each filled square onto a SeedQR template or a steel plate. The app lets you zoom into each quarter, and it takes about 20 minutes. Never photograph the words or the SeedQR, and never type them into anything that's online.
+The phone shows your 12 words only this once. Tap **View** when no one can see your screen, and write the words on paper, in order. Then open the **SeedQR** tab and copy each filled square onto a SeedQR card or a metal plate. The app lets you zoom into each quarter, and it takes about 20 minutes. Never photograph the words or the SeedQR, and never type them into anything that's online.
 
 Tap **I've backed it up**, then **Scan my SeedQR copy**, and scan the copy you just made. The phone shows the seed's public key only once your copy checks out, so no coins can go to a seed whose backup has a mistake. When you leave this screen, the phone forgets the seed: from now on it lives only on your backup. The backup screen's **Cross-check** tab also lists your rolls and the EntropyLab settings for the next step.
 

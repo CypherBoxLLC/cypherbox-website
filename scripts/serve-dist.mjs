@@ -21,6 +21,7 @@ const types = {
   '.woff2': 'font/woff2',
   '.woff': 'font/woff',
   '.txt': 'text/plain',
+  '.pdf': 'application/pdf',
 };
 
 // _headers: a path pattern line, then indented "Name: value" lines.
