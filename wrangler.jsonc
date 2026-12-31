@@ -27,5 +27,9 @@
   // public/_headers tells search engines not to list either.
   "workers_dev": true,
   "preview_urls": true,
+  // Pull request builds run `npx wrangler preview`, which stops with an error
+  // unless this block is here. It is empty because previews need no settings of
+  // their own: assets and everything else above apply to them too.
+  "previews": {},
   "send_metrics": false
 }
