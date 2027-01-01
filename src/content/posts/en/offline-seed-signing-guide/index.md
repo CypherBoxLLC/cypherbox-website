@@ -56,7 +56,14 @@ Two things stay visible: your coins on the blockchain, and your online phone. Th
 -   A spare Android phone with a working camera. It stays offline for good, so pick one you won't want back.
 -   Your everyday phone with the latest Cypher Box from Google Play or the App Store. This is the online phone.
 -   A real six-sided die, a pen and paper.
--   Our [printable backup sheet](/downloads/cypher-box-seedqr-sheet-en.pdf) (one A4 page with 2 SeedQR cards and 2 cards for your 12 words). For metal, use a plate with a grid of 25 by 25 squares, such as [ColdQR 25x25](https://www.gobrrr.me/product/coldqr-titanium-backup/) or [SteelQR C24](https://novasapien.com/product/steelqr/). Check the size before you buy: plates sold for 12 words are often 21 by 21 and don't fit.
+-   Our [printable backup sheet](/downloads/cypher-box-seedqr-sheet-en.pdf) (one A4 page with 2 SeedQR cards and 2 cards for your 12 words).
+
+    ![The printable backup sheet: print it empty, cut along the dashed lines, and color the squares you see filled in the app](./images/seed-signing-backup-paper.png)
+
+-   For metal, use a plate with a grid of 25 by 25 squares, such as [ColdQR 25x25](https://www.gobrrr.me/product/coldqr-titanium-backup/) or [SteelQR C24](https://novasapien.com/product/steelqr/). Check the size before you buy: plates sold for 12 words are often 21 by 21 and don't fit.
+
+    ![Two metal plates: one with 25 by 25 squares fits your SeedQR, one with 21 by 21 squares doesn't](./images/seed-signing-backup-metal.png)
+
 -   A copy of EntropyLab, the free checking tool. Step 5 explains where to get it.
 -   Ideally, your own Bitcoin node with an Electrum server, so your balance stays private. Step 6 connects it.
 -   About an hour. Copying the SeedQR by hand takes about 20 minutes of it.
