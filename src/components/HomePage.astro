@@ -44,11 +44,13 @@ const featured = FEATURED.map((slug) => {
   <section class="hero">
     <div class="container hero-inner">
       <div class="hero-text">
-        <p class="eyebrow">{c.hero.eyebrow}</p>
-        <h1>
-          {/* the slogan, one sentence per line */}
-          {c.hero.title.split(/(?<=\.)\s+/).map((line) => <><span class="hero-line">{line}</span> </>)}
-        </h1>
+        <div class="hero-head">
+          <p class="eyebrow">{c.hero.eyebrow}</p>
+          <h1>
+            {/* the slogan, each sentence on its own line */}
+            {c.hero.title.split(/(?<=\.)\s+/).map((line) => <><span class="hero-line">{line}</span> </>)}
+          </h1>
+        </div>
         <div class="hero-media">
           <HeroVideo label={c.hero.promo} pauseLabel={c.hero.pause} playLabel={c.hero.play} />
           <div class="hero-get">
