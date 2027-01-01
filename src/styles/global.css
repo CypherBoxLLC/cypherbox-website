@@ -371,20 +371,22 @@ img {
 }
 
 /* Hero */
-/* The heading, the clip and the download buttons fit on one screen without scrolling. The heading is always three
-   lines (one sentence each), so its height is known, and the clip takes the height that is left:
-   screen - header (69px) - top padding - eyebrow - three heading lines - the rest (gaps, and on phones the buttons). */
+/* The heading, the clip and the download buttons fit on one screen without scrolling.
+   Wide screens: the heading is on one side, and the clip with the buttons under it is on the other. The clip takes the
+   height that is left: screen - header (69px) - padding above and below - the rest (gaps, two rows of buttons, the note).
+   Phones and tablets: everything is in one column. The heading is three lines there (one sentence each), so the
+   clip's height also leaves room for the eyebrow and those lines. */
 .hero {
   --vh: 1vh;
   --hero-pad: clamp(20px, calc(5 * var(--vh)), 72px);
   --hero-eyebrow: 35px;
-  --hero-h1: clamp(2.3rem, min(5vw, calc(7 * var(--vh))), 3.6rem);
-  --hero-lh: 1.15;
-  --hero-rest: 48px;
-  --hero-clip-h: calc(100 * var(--vh) - 69px - var(--hero-pad) - var(--hero-eyebrow) - 3 * var(--hero-lh) * var(--hero-h1) - var(--hero-rest));
+  --hero-h1: clamp(2.3rem, min(4.5vw, calc(8 * var(--vh))), 3.4rem);
+  --hero-lh: 1.12;
+  --hero-rest: 205px;
+  --hero-clip-h: calc(100 * var(--vh) - 69px - 2 * var(--hero-pad) - var(--hero-rest));
   position: relative;
   overflow: hidden;
-  padding: var(--hero-pad) 0 40px;
+  padding: var(--hero-pad) 0;
 }
 @supports (height: 100svh) {
   .hero {
@@ -395,7 +397,7 @@ img {
 .lang-ar .hero {
   /* Arabic: a taller eyebrow, and taller heading lines set a little smaller */
   --hero-eyebrow: 43px;
-  --hero-h1: clamp(2.3rem, min(4.6vw, calc(6.5 * var(--vh))), 3.35rem);
+  --hero-h1: clamp(2.3rem, min(4.5vw, calc(7.4 * var(--vh))), 3.4rem);
   --hero-lh: 1.22;
 }
 /* A slow fog behind every page: six soft glows in purple, blue and green, each a different strength, that
@@ -537,7 +539,6 @@ img {
 }
 .hero-video {
   position: relative;
-  max-width: 640px;
   border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid var(--line);
@@ -578,28 +579,28 @@ img {
 .hero-video.playing .icon-pause {
   display: block;
 }
-.hero-media {
-  margin-top: 28px;
-}
-/* Wide screens: the download buttons sit beside the clip, two by two, with the note under them. */
+/* Wide screens: the heading, and beside it the clip with the download buttons under it, two by two, as wide as the clip. */
 @media (min-width: 901px) {
-  .hero-media {
+  .hero-text {
     display: grid;
-    /* the clip is as wide as the screen's height allows, up to 640px */
-    grid-template-columns: minmax(0, clamp(320px, var(--hero-clip-h) * 5 / 3, 640px)) max-content;
-    gap: 40px;
+    /* the clip is as wide as the screen's height allows, up to about half the row */
+    grid-template-columns: minmax(0, 1fr) clamp(400px, var(--hero-clip-h) * 5 / 3, 52%);
+    gap: 48px;
     align-items: center;
   }
   .hero-media #download {
-    margin-top: 0;
+    margin: 20px 0 14px;
   }
   .hero-media .store-buttons {
     display: grid;
     grid-template-columns: 1fr 1fr;
   }
   .hero-note {
-    /* the note wraps to the width of the buttons instead of widening their column */
-    contain: inline-size;
+    margin-bottom: 0;
+  }
+  .hero-line {
+    /* a sentence that needs two lines splits evenly, so no word is left alone when it can be helped */
+    text-wrap: balance;
   }
 }
 .hero h1 {
@@ -615,18 +616,21 @@ img {
 @media (max-width: 900px) {
   .hero {
     --hero-h1: min(2.3rem, (100vw - 48px) / 12.9);
+    --hero-lh: 1.15;
     /* gap above the clip, gap above the buttons, two rows of buttons, breathing room */
     --hero-rest: 172px;
+    --hero-clip-h: calc(100 * var(--vh) - 69px - var(--hero-pad) - var(--hero-eyebrow) - 3 * var(--hero-lh) * var(--hero-h1) - var(--hero-rest));
     padding-bottom: 28px;
   }
   .lang-ar .hero {
     --hero-h1: min(2.3rem, (100vw - 48px) / 11.2);
+    --hero-lh: 1.22;
   }
   .hero-media {
     margin-top: 20px;
   }
   .hero-video {
-    width: min(100%, max(240px, var(--hero-clip-h) * 5 / 3));
+    width: min(100%, 640px, max(240px, var(--hero-clip-h) * 5 / 3));
   }
   .hero-media #download {
     margin: 16px 0 14px;
